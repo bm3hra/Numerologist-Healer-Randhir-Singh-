@@ -236,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                   className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>{lang === 'hi' ? '11 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '11 Specialized Healing & Correction Services'}</span>
+                  <span>{lang === 'hi' ? '12 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '12 Specialized Healing & Correction Services'}</span>
                 </a>
               </li>
               <li>

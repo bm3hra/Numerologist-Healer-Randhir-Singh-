@@ -141,7 +141,7 @@ export const AllServicesSection: React.FC<AllServicesSectionProps> = ({
               className="inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-800 to-indigo-900 hover:from-purple-700 hover:to-indigo-800 text-white px-3.5 py-1.5 rounded-full text-xs font-bold border border-purple-400/50 shadow-2xs transition-all hover:scale-102"
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-200" />
-              <span>{lang === 'hi' ? '11 विशिष्ट हीलिंग एवं सुधार सेवाएं देखें' : '11 Specialized Healing & Correction Services'}</span>
+              <span>{lang === 'hi' ? '12 विशिष्ट हीलिंग एवं सुधार सेवाएं देखें' : '12 Specialized Healing & Correction Services'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <a

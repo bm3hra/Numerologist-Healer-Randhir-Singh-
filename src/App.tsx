@@ -220,6 +220,7 @@ function MainAppContent() {
     'healing-fees': 'all-services',
     'consultancy-healing-fees': 'all-services',
     'specialized-services': 'specialized-services',
+    '12-specialized-healing-services': 'specialized-services',
     '11-specialized-healing-services': 'specialized-services',
     'specialized-healing': 'specialized-services',
     specialized: 'specialized-services',

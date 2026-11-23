@@ -4,7 +4,7 @@ import { Language } from '../types';
 import { PaymentQrModal } from './PaymentQrModal';
 import { ALL_SERVICES } from '../data/servicesData';
 import { SERVICES_DETAIL_DATA } from '../data/servicesDetailData';
-import { SPECIALIZED_SERVICES_11 } from './AboutAndTariffSection';
+import { SPECIALIZED_SERVICES_12 } from './AboutAndTariffSection';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -47,7 +47,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       const fee = SERVICES_DETAIL_DATA[svc.id]?.suggestedTariff || '₹5,100';
       map[svc.titleEn] = fee;
     });
-    SPECIALIZED_SERVICES_11.forEach((svc) => {
+    SPECIALIZED_SERVICES_12.forEach((svc) => {
       map[svc.name] = svc.price;
     });
     return map;
@@ -204,8 +204,8 @@ Please confirm my appointment and let me know the available time slot.`;
                 })}
               </optgroup>
 
-              <optgroup label={lang === 'hi' ? '★ 11 विशिष्ट हीलिंग एवं सुधार सेवाएं (11 Specialized Services)' : '★ 11 Specialized Healing & Correction Services'}>
-                {SPECIALIZED_SERVICES_11.map((svc) => {
+              <optgroup label={lang === 'hi' ? '★ 12 विशिष्ट हीलिंग एवं सुधार सेवाएं (12 Specialized Services)' : '★ 12 Specialized Healing & Correction Services'}>
+                {SPECIALIZED_SERVICES_12.map((svc) => {
                   const num = svc.id < 10 ? `0${svc.id}` : `${svc.id}`;
                   const label = lang === 'hi' ? svc.nameHi : svc.name;
                   return (

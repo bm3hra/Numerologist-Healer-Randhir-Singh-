@@ -29,7 +29,7 @@ export interface SpecializedHealingService {
   confidential: boolean;
 }
 
-export const SPECIALIZED_SERVICES_11: SpecializedHealingService[] = [
+export const SPECIALIZED_SERVICES_12: SpecializedHealingService[] = [
   {
     id: 1,
     category: 'energy',
@@ -191,8 +191,28 @@ export const SPECIALIZED_SERVICES_11: SpecializedHealingService[] = [
     description: 'Gentle meditative practices focused on quieting overactive mental chatter, cultivating enduring peace, and restoring emotional equilibrium.',
     descriptionHi: 'अशांत और उलझे विचारों को शांत करने और मन में गहरी शांति लाने के लिए ध्यान और हीलिंग।',
     confidential: true
+  },
+  {
+    id: 12,
+    category: 'energy',
+    categoryLabel: 'Energy & Healing',
+    categoryLabelHi: 'एनर्जी और हीलिंग',
+    badge: 'Disease-Specific',
+    badgeHi: 'रोग-विशिष्ट विशेष सत्र',
+    name: 'Chakra Cleansing Related with Specific Disease',
+    nameHi: 'विशिष्ट रोग से संबंधित चक्र शुद्धि (Chakra Cleansing Related with Specific Disease)',
+    price: '₹21,000',
+    duration: 'Targeted Cleansing Protocol',
+    durationHi: 'लक्षित चक्र शुद्धि सत्र',
+    description: 'Focused energetic scanning and deep pranic cleansing of the specific chakra(s) connected to a particular health concern or chronic imbalance, releasing stagnant energy congestion and supporting inner vitality.',
+    descriptionHi: 'किसी विशेष शारीरिक रोग या दीर्घकालिक समस्या से जुड़े संबंधित चक्र की सटीक ऊर्जा जांच एवं गहन प्राणिक शुद्धि, जिससे अवरुद्ध ऊर्जा दूर होकर सूक्ष्म संतुलन व स्फूर्ति बहाल होती है।',
+    note: 'Important: This spiritual chakra cleansing is a complementary energetic wellness service to support inner vitality and balance; it is not a substitute for licensed medical diagnosis or clinical treatment.',
+    noteHi: 'महत्वपूर्ण नोट: यह आध्यात्मिक चक्र शुद्धि एक सहायक समग्र ऊर्जा पद्धति है, यह किसी प्रमाणित डॉक्टर या मेडिकल इलाज का विकल्प नहीं है।',
+    confidential: true
   }
 ];
+
+export const SPECIALIZED_SERVICES_11 = SPECIALIZED_SERVICES_12;
 
 export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
   lang,
@@ -221,6 +241,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
     const target = (currentTab || window.location.hash.replace('#', '')).toLowerCase().trim();
     if (
       target === 'specialized-services' ||
+      target === '12-specialized-healing-services' ||
       target === '11-specialized-healing-services' ||
       target === 'specialized' ||
       target === 'specialized-healing' ||
@@ -243,6 +264,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
       const hash = window.location.hash.toLowerCase().replace('#', '').trim();
       if (
         hash === 'specialized-services' ||
+        hash === '12-specialized-healing-services' ||
         hash === '11-specialized-healing-services' ||
         hash === 'specialized' ||
         hash === 'specialized-healing' ||
@@ -263,7 +285,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
     return () => window.removeEventListener('hashchange', checkHash);
   }, []);
 
-  const filteredHealingServices = SPECIALIZED_SERVICES_11.filter((svc) => {
+  const filteredHealingServices = SPECIALIZED_SERVICES_12.filter((svc) => {
     if (selectedCategory === 'all') return true;
     return svc.category === selectedCategory;
   });
@@ -327,6 +349,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
     <section id="tariff-about" className="relative py-7 sm:py-9 bg-[#faf7f0] border-b border-amber-200/80">
       {/* Anchor targets for direct URL jumps */}
       <div id="specialized-services" className="absolute -top-20 left-0 pointer-events-none" />
+      <div id="12-specialized-healing-services" className="absolute -top-20 left-0 pointer-events-none" />
       <div id="11-specialized-healing-services" className="absolute -top-20 left-0 pointer-events-none" />
       <div id="specialized-healing" className="absolute -top-20 left-0 pointer-events-none" />
       <div id="bank" className="absolute -top-20 left-0 pointer-events-none" />
@@ -335,7 +358,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
         {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-5 sm:mb-6">
           {[
-            { id: 'specialized', label: lang === 'hi' ? '11 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '11 Specialized Healing & Correction Services', icon: Sparkles },
+            { id: 'specialized', label: lang === 'hi' ? '12 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '12 Specialized Healing & Correction Services', icon: Sparkles },
             { id: 'about', label: lang === 'hi' ? 'रणधीर सिंह जी के बारे में' : 'About Randhir Singh Ji', icon: Award },
             { id: 'bank', label: lang === 'hi' ? 'बैंक और UPI से पेमेंट' : 'Bank & UPI Details', icon: CreditCard },
             { id: 'testimonials', label: lang === 'hi' ? 'लोगों के अनुभव (रिव्यू)' : 'Client Reviews & Stories', icon: Star }
@@ -358,7 +381,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
           })}
         </div>
 
-        {/* TAB 1: 11 SPECIALIZED HEALING & CORRECTION SERVICES */}
+        {/* TAB 1: 12 SPECIALIZED HEALING & CORRECTION SERVICES */}
         {activeTab === 'specialized' && (
           <div className="space-y-5 animate-in fade-in duration-200">
             {/* Header */}
@@ -367,12 +390,12 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
                 {lang === 'hi' ? 'गहन उपचारात्मक एवं सुधारात्मक सत्र' : 'Targeted Restorative Sessions'}
               </span>
               <h2 className="font-sacred text-2xl sm:text-4xl font-extrabold text-stone-900 mt-3">
-                {lang === 'hi' ? '11 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '11 Specialized Healing & Correction Services'}
+                {lang === 'hi' ? '12 विशिष्ट हीलिंग एवं सुधार सेवाएं' : '12 Specialized Healing & Correction Services'}
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
                 {lang === 'hi'
-                  ? 'औरा शुद्धि, चक्र संतुलन, ध्वनि ध्यान, काल्डियन नाम संशोधन, लकी मोबाइल सुधार, सॉल्ट थेरेपी एवं पास्ट लाइफ रिग्रेशन — 11 विशिष्ट प्रमाणित उपचार।'
-                  : 'Aura cleaning, chakra alignment, Tibetan sound healing, Chaldean name & mobile corrections, salt therapy, and Past Life Regression — 11 targeted restorative sessions.'}
+                  ? 'औरा शुद्धि, चक्र संतुलन, विशिष्ट रोग से संबंधित चक्र शुद्धि, ध्वनि ध्यान, काल्डियन नाम संशोधन, लकी मोबाइल सुधार, सॉल्ट थेरेपी एवं पास्ट लाइफ रिग्रेशन — 12 विशिष्ट प्रमाणित उपचार।'
+                  : 'Aura cleaning, chakra alignment, disease-specific chakra cleansing, Tibetan sound healing, Chaldean name & mobile corrections, salt therapy, and Past Life Regression — 12 targeted restorative sessions.'}
               </p>
 
               {/* Navigation link to All 16 Divine Services & Fees */}
@@ -398,8 +421,8 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
             {/* Filter Pills */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 border-b border-amber-200/60 pb-4">
               {[
-                { id: 'all', labelEn: 'All Services (11)', labelHi: 'सभी सेवाएँ (11)' },
-                { id: 'energy', labelEn: 'Energy & Healing (5)', labelHi: 'ऊर्जा और हीलिंग (5)' },
+                { id: 'all', labelEn: 'All Services (12)', labelHi: 'सभी सेवाएँ (12)' },
+                { id: 'energy', labelEn: 'Energy & Healing (6)', labelHi: 'ऊर्जा और हीलिंग (6)' },
                 { id: 'numerology', labelEn: 'Numerology Corrections (2)', labelHi: 'अंक ज्योतिष सुधार (2)' },
                 { id: 'mind', labelEn: 'Mind Balance & Therapy (3)', labelHi: 'मन की शांति और थेरेपी (3)' },
                 { id: 'plr', labelEn: 'Past Life Therapy (1)', labelHi: 'पूर्व जन्म थेरेपी (PLR) (1)' }
@@ -418,7 +441,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
               ))}
             </div>
 
-              {/* 11 Services Grid */}
+              {/* 12 Services Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredHealingServices.map((svc) => (
                   <div

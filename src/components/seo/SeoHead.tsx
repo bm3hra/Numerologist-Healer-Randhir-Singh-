@@ -90,10 +90,10 @@ const ROUTE_SEO: Record<string, { titleEn: string; titleHi: string; descEn: stri
     ogImage: '/Certificate Celebration Ceremony.png'
   },
   'specialized-services': {
-    titleEn: '11 Specialized Healing & Correction Services | Randhir Singh Jaipur',
-    titleHi: '11 विशिष्ट हीलिंग एवं सुधार सेवाएं | रणधीर सिंह जयपुर',
-    descEn: 'Targeted restorative sessions: Aura Cleaning (₹5,100), Chakra Alignment, Tibetan Sound Healing, and Chaldean Name Corrections.',
-    descHi: 'औरा शुद्धि (₹5,100), 7-दिवसीय चक्र संतुलन, तिब्बती ध्वनि ध्यान, काल्डियन नाम संशोधन व पीएलआर चिकित्सा।',
+    titleEn: '12 Specialized Healing & Correction Services | Randhir Singh Jaipur',
+    titleHi: '12 विशिष्ट हीलिंग एवं सुधार सेवाएं | रणधीर सिंह जयपुर',
+    descEn: 'Targeted restorative sessions: Aura Cleaning (₹5,100), Chakra Cleansing Related with Specific Disease (₹21,000), 7-Day Chakra Alignment, Tibetan Sound Healing, and Chaldean Name Corrections.',
+    descHi: 'औरा शुद्धि (₹5,100), विशिष्ट रोग से संबंधित चक्र शुद्धि (₹21,000), 7-दिवसीय चक्र संतुलन, तिब्बती ध्वनि ध्यान, काल्डियन नाम संशोधन व पीएलआर चिकित्सा।',
     ogImage: '/Certificate Celebration Ceremony.png'
   },
   reviews: {

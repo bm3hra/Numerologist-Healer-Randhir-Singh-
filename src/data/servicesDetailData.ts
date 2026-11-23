@@ -771,6 +771,12 @@ export const SERVICES_DETAIL_DATA: Record<number, ServiceDetailItem> = {
         titleHi: 'हीलिंग सत्र एवं औरा रक्षा कवच',
         descEn: 'Dedicated spiritual healing transmission accompanied by an etheric auric shield to prevent vulnerability.',
         descHi: 'नियमित हीलिंग सत्र तथा बाहरी नकारात्मकता से रक्षा हेतु अभिमंत्रित सुरक्षा आवरण।'
+      },
+      {
+        titleEn: 'Special Option: Chakra Cleansing Related with Specific Disease (₹21,000)',
+        titleHi: 'विशेष विकल्प: विशिष्ट रोग से संबंधित चक्र शुद्धि (₹21,000)',
+        descEn: 'Intensive targeted chakra scanning and deep pranic cleansing dedicated specifically to the subtle energy center linked with a particular health condition.',
+        descHi: 'किसी विशेष शारीरिक रोग या दीर्घकालिक समस्या से जुड़े संबंधित चक्र की सटीक ऊर्जा जांच एवं गहन प्राणिक शुद्धि हेतु विशेष सत्र।'
       }
     ],
     benefits: [
@@ -788,6 +794,12 @@ export const SERVICES_DETAIL_DATA: Record<number, ServiceDetailItem> = {
         qHi: 'क्या प्राणिक हीलिंग डॉक्टरी इलाज का विकल्प है?',
         aEn: 'No. Numerologist & Healer · Randhir Singh emphasizes that S. Healings is a complementary spiritual therapy that supports medical science, never replacing your certified physician’s advice.',
         aHi: 'नहीं! अंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह जी सदैव स्पष्ट करते हैं कि यह पूरक आध्यात्मिक चिकित्सा है, जो डॉक्टरी दवाओं के प्रभाव को बढ़ाती है, उनका स्थान नहीं लेती।'
+      },
+      {
+        qEn: 'Is there a dedicated Chakra Cleansing protocol for a specific disease?',
+        qHi: 'क्या किसी विशेष रोग से संबंधित अलग चक्र शुद्धि सेवा उपलब्ध है?',
+        aEn: 'Yes. You can book the dedicated "Chakra Cleansing Related with Specific Disease" special service (₹21,000) for targeted energetic cleansing of the specific chakra associated with your health concern alongside your ongoing medical care.',
+        aHi: 'हाँ! आप किसी विशेष शारीरिक समस्या या रोग से जुड़े चक्र की गहन शुद्धि हेतु हमारी विशेष सेवा "विशिष्ट रोग से संबंधित चक्र शुद्धि (Chakra Cleansing Related with Specific Disease — ₹21,000)" सीधे बुक कर सकते हैं।'
       }
     ]
   },

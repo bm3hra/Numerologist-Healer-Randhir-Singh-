@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const primaryNavLinks = [
     { id: 'home', labelEn: 'Home', labelHi: 'होम' },
     { id: 'services', labelEn: '16 Divine Services & Fees', labelHi: '16 सेवाएँ व फीस' },
-    { id: 'specialized-services', labelEn: '11 Specialized Healing', labelHi: '11 विशिष्ट हीलिंग सेवाएं' },
+    { id: 'specialized-services', labelEn: '12 Specialized Healing', labelHi: '12 विशिष्ट हीलिंग सेवाएं' },
     { id: 'about-randhir', labelEn: 'About Randhir Singh', labelHi: 'रणधीर सिंह जी' },
     { id: 'dob', labelEn: 'DOB & Lo-Shu', labelHi: 'जन्मतिथि और ग्रिड' },
     { id: 'watch', labelEn: 'Watch Therapy', labelHi: 'हाथ की घड़ी (वॉच थेरेपी)' },
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   // Secondary navigation tabs placed in "More" dropdown on desktop
   const secondaryNavLinks = [
     { id: 'services', labelEn: '★ ALL 16 DIVINE SERVICES & CONSULTANCY FEES', labelHi: '★ सभी 16 पवित्र सेवाएँ एवं परामर्श फीस' },
-    { id: 'specialized-services', labelEn: '★ 11 Specialized Healing & Correction Services', labelHi: '★ 11 विशिष्ट हीलिंग एवं सुधार सेवाएं' },
+    { id: 'specialized-services', labelEn: '★ 12 Specialized Healing & Correction Services', labelHi: '★ 12 विशिष्ट हीलिंग एवं सुधार सेवाएं' },
     { id: 'about-randhir', labelEn: '★ About Numerologist & Healer · Randhir Singh', labelHi: '★ रणधीर सिंह जी का परिचय' },
     { id: 'yantra-healings', labelEn: '★ Yantra Healings (Detailed Page)', labelHi: '★ सिद्ध यंत्र और हीलिंग' },
     { id: 'special-yantras', labelEn: '★ Special Yantras (Business, Job, Desires)', labelHi: '★ खास यंत्र (व्यापार, नौकरी, मनोकामना)' },
@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const allNavLinks = [
     { id: 'home', labelEn: 'Home', labelHi: 'होम' },
     { id: 'services', labelEn: 'ALL 16 DIVINE SERVICES & CONSULTANCY FEES', labelHi: 'सभी 16 पवित्र सेवाएँ एवं परामर्श फीस' },
-    { id: 'specialized-services', labelEn: '11 Specialized Healing & Correction Services', labelHi: '11 विशिष्ट हीलिंग एवं सुधार सेवाएं' },
+    { id: 'specialized-services', labelEn: '12 Specialized Healing & Correction Services', labelHi: '12 विशिष्ट हीलिंग एवं सुधार सेवाएं' },
     { id: 'about-randhir', labelEn: 'About Randhir Singh', labelHi: 'रणधीर सिंह जी' },
     { id: 'dob', labelEn: 'DOB & Lo-Shu Grid', labelHi: 'जन्मतिथि और ग्रिड' },
     { id: 'yantra-healings', labelEn: 'Yantra Healings Page', labelHi: 'सिद्ध यंत्र और हीलिंग' },

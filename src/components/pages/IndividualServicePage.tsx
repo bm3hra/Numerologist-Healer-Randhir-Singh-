@@ -703,6 +703,37 @@ export const IndividualServicePage: React.FC<IndividualServicePageProps> = ({
               </a>
             </div>
 
+            {/* Related Special Service Highlight for Health, Healing, Salt & Crystal Services */}
+            {[7, 9, 11, 12, 13, 16].includes(validId) && (
+              <div className="bg-gradient-to-br from-amber-950 via-stone-900 to-amber-950 text-amber-100 rounded-3xl p-5 border-2 border-amber-400/80 shadow-lg space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded border border-amber-400/30">
+                    {lang === 'hi' ? 'विशेष हीलिंग सेवा' : 'Special Service'}
+                  </span>
+                  <span className="text-base font-sacred font-black text-amber-300 font-mono">
+                    ₹21,000
+                  </span>
+                </div>
+                <h4 className="font-sacred font-bold text-white text-base leading-snug">
+                  {lang === 'hi'
+                    ? 'विशिष्ट रोग से संबंधित चक्र शुद्धि (Chakra Cleansing Related with Specific Disease)'
+                    : 'Chakra Cleansing Related with Specific Disease'}
+                </h4>
+                <p className="text-[11px] text-amber-100/85 leading-relaxed">
+                  {lang === 'hi'
+                    ? 'किसी विशेष शारीरिक रोग या दीर्घकालिक समस्या से जुड़े संबंधित चक्र की सटीक ऊर्जा जांच एवं गहन प्राणिक शुद्धि। (यह आध्यात्मिक पूरक सेवा है, चिकित्सीय इलाज का विकल्प नहीं।)'
+                    : 'Focused energetic scanning and deep pranic cleansing of the specific chakra(s) linked to a particular health concern or chronic imbalance (complementary energetic wellness; not a medical substitute).'}
+                </p>
+                <button
+                  onClick={() => onOpenBooking('Chakra Cleansing Related with Specific Disease', '₹21,000')}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-stone-900" />
+                  <span>{lang === 'hi' ? 'विशेष सत्र बुक करें (₹21,000)' : 'Book Special Session (₹21,000)'}</span>
+                </button>
+              </div>
+            )}
+
             {/* Numerologist & Healer · Randhir Singh Verified Card */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
               <div className="flex items-center gap-3">

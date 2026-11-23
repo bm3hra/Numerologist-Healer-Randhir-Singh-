@@ -455,6 +455,15 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
         type: 'text',
         title: 'रविवार विशेष: प्रथम 5 परामर्श निःशुल्क',
         content: 'समाज सेवा एवं जरूरतमंदों के कल्याण हेतु प्रत्येक रविवार को सुबह 10:00 बजे से पहले आने वाले 5 लोगों को निःशुल्क मार्गदर्शन प्रदान किया जाता है।'
+      },
+      {
+        id: 'trf_blk_3',
+        type: 'consultation',
+        title: 'विशिष्ट रोग से संबंधित चक्र शुद्धि (Chakra Cleansing Related with Specific Disease)',
+        subtitle: 'किसी विशेष शारीरिक रोग या दीर्घकालिक समस्या से जुड़े संबंधित चक्र की सटीक ऊर्जा जांच एवं गहन प्राणिक शुद्धि सत्र',
+        price: '₹21,000',
+        duration: 'Targeted Cleansing Protocol (In-Person Jaipur / Distance Healing)',
+        buttonText: 'विशेष सत्र बुक करें (+91 95095 93150)'
       }
     ]
   },
