@@ -1169,7 +1169,7 @@ app.get('/google2a7641ce99aa2bbb.html', (req: Request, res: Response) => {
   res.send('google-site-verification: google2a7641ce99aa2bbb.html');
 });
 
-// GET /visitor-counter-widget.html - Isolated iframe page for synchronous FreeVisitorCounters script
+// GET /visitor-counter-widget.html - Isolated page for HitWebCounter (#21529388)
 app.get('/visitor-counter-widget.html', (req: Request, res: Response) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -1191,39 +1191,20 @@ app.get('/visitor-counter-widget.html', (req: Request, res: Response) => {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: sans-serif, Arial, Helvetica;
       overflow: hidden;
       text-align: center;
-    }
-    a {
-      color: #d6d3d1;
-      font-size: 11px;
-      line-height: 1.2;
-      text-decoration: none;
-      opacity: 0.8;
-      transition: opacity 0.2s, color 0.2s;
-    }
-    a:hover {
-      opacity: 1;
-      color: #fbbf24;
-      text-decoration: underline;
-    }
-    br {
-      display: none;
-    }
-    img.counterimg {
-      display: block;
-      margin: 6px auto 0;
-      height: 30px;
-      width: auto;
-      border: 0;
-      border-radius: 4px;
     }
   </style>
 </head>
 <body>
-  <a href='https://www.versicherungen.at/pflegevorsorge/'>Pflegevorsorge privat</a> <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=6ef3a8cce86b59d2ced1b4d4b94aed0e10a61e09'></script>
-  <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1709263/t/9"></script>
+  <!-- hitwebcounter Code START -->
+  <a href="https://www.hitwebcounter.com/age-calculator" target="_blank" rel="noopener" title="Find Your Age in Weeks">
+    <img src="https://www.hitwebcounter.com/counter/counter.php?page=21529388&amp;style=0005&amp;nbdigits=9&amp;type=page" alt="Find Your Age in Weeks" decoding="async" style="border:0;max-width:100%;height:auto;" />
+  </a>
+  <br />
+  <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener" style="font-family:sans-serif, Arial, Helvetica;font-size:9px;color:#6D6C72;text-decoration:none;font-weight:bold;">Total Count</a>
+  <!-- hitwebcounter Code END -->
 </body>
 </html>`);
 });

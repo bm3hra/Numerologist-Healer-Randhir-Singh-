@@ -633,7 +633,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Center External Live Visitor Counter Widget */}
             <div className="flex flex-col items-start lg:items-center gap-1.5">
               <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
-                Live Visitor Counter (#1709263)
+                Live Visitor Counter (#21529388)
               </span>
               <ExternalVisitorCounter refreshKey={counterWidgetKey} />
             </div>

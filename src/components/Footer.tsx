@@ -540,12 +540,12 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                 <div className="text-[10px] text-stone-500 font-mono flex items-center gap-1.5">
                   <span className={`w-1.5 h-1.5 rounded-full ${isLoadingStats ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
                   <a
-                    href="https://www.freevisitorcounters.com/en/home/stats/id/1709263"
+                    href="https://www.hitwebcounter.com/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-amber-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'लाइव काउंटर आँकड़े देखें · Counter #1709263' : 'Live Counter Stats · Counter #1709263'}
+                    {lang === 'hi' ? 'लाइव काउंटर · HitWebCounter #21529388' : 'Live Counter · HitWebCounter #21529388'}
                   </a>
                 </div>
               </div>
