@@ -279,6 +279,12 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
           {/* Quick Page Jump Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px] font-medium">
             <button
+              onClick={() => onNavigateToPage('secret-yantra')}
+              className="px-2.5 py-1 rounded-md bg-amber-900 hover:bg-amber-800 text-amber-100 whitespace-nowrap transition-colors font-bold cursor-pointer"
+            >
+              {lang === 'hi' ? '★ विशेष गुप्त यंत्र' : '★ Special Secret Yantra'}
+            </button>
+            <button
               onClick={() => onNavigateToPage('yantra-healings')}
               className="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-900 whitespace-nowrap transition-colors"
             >
@@ -356,6 +362,37 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
 
       {/* Yantra Explorer Grid & Deep Dive */}
       <section className="py-7 sm:py-9 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Direct Banner to Dedicated Special Secret Yantra Page */}
+        <div
+          onClick={() => onNavigateToPage('secret-yantra')}
+          className="mb-7 cursor-pointer rounded-2xl bg-gradient-to-r from-[#28150b] via-[#3e2111] to-[#28150b] border-2 border-amber-500/70 p-4 sm:p-5 text-amber-50 shadow-lg hover:border-amber-300 transition-all flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-4">
+            <img
+              src="/assets/aistudio/yantra_1d4bea35.jpg"
+              alt="Special Secret Yantra"
+              className="w-16 h-16 rounded-xl object-cover border-2 border-amber-400/80 bg-[#f4efe7] shrink-0"
+            />
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300 block">
+                {lang === 'hi' ? 'समर्पित विशेष पृष्ठ · 4×4 बीज अक्षर महायंत्र' : 'Dedicated Sacred Page · 4×4 Beej Akshara Matrix'}
+              </span>
+              <h3 className="font-sacred text-lg sm:text-xl font-black text-amber-100">
+                {lang === 'hi' ? 'विशेष गुप्त सिद्ध यंत्र (Special Secret Yantra)' : 'Explore the Special Secret Yantra'}
+              </h3>
+              <p className="text-xs text-amber-100/80 mt-0.5">
+                {lang === 'hi'
+                  ? '16 कोष्ठों का दुर्लभ देवनागरी बीज अक्षर यंत्र, पूर्ण दर्शन एवं साधना विधि देखें।'
+                  : 'View the authentic 16-chamber sacred plate, interactive Beej explorer & consecration guide.'}
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs shrink-0">
+            <span>{lang === 'hi' ? 'गुप्त यंत्र पृष्ठ खोलें' : 'Open Secret Yantra Page'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Yantra List Cards */}
           <div className="lg:col-span-5 space-y-3">

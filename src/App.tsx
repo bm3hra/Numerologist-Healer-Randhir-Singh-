@@ -20,9 +20,10 @@ import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
 import { ClientReviewsSection } from './components/ClientReviewsSection';
 
-// 5 Dedicated Detailed Pages
+// Dedicated Detailed Pages
 import { YantraHealingsPage } from './components/pages/YantraHealingsPage';
 import { SpecialYantrasPage } from './components/pages/SpecialYantrasPage';
+import { SecretYantraPage } from './components/pages/SecretYantraPage';
 import { AndMoreRemediesPage } from './components/pages/AndMoreRemediesPage';
 import { DobYantrasPage } from './components/pages/DobYantrasPage';
 import { KundliMilanPage } from './components/pages/KundliMilanPage';
@@ -55,10 +56,12 @@ import {
 import { Language, ServiceItem, NumerologyProfile } from './types';
 import { triggerFullSiteTranslation } from './i18n/translator';
 import { isRtlLanguage, ALL_LANGUAGES } from './i18n/languages';
+import { trackSitePageView, sendAnalyticsHeartbeat } from './lib/siteAnalytics';
 
 const DEDICATED_PAGES = [
   'yantra-healings',
   'special-yantras',
+  'secret-yantra',
   'and-more',
   'dob-yantras',
   'kundli-milan',
@@ -162,6 +165,21 @@ function MainAppContent() {
       triggerFullSiteTranslation(lang);
     }
   }, [lang]);
+
+  // Central Site-Wide SPA Analytics Tracker (tracks every page/route automatically with zero double-counting)
+  React.useEffect(() => {
+    if (currentTab === 'admin') return;
+    trackSitePageView(currentTab, lang);
+  }, [currentTab, lang]);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      if (currentTab !== 'admin') {
+        sendAnalyticsHeartbeat();
+      }
+    }, 25000);
+    return () => clearInterval(timer);
+  }, [currentTab]);
 
   const { getPageBySlug } = useCmsPages();
   const currentCmsPage = currentTab.startsWith('pages/')
@@ -426,6 +444,16 @@ function MainAppContent() {
           />
         )}
 
+        {/* ROUTE 2B: Special Secret Yantra (4x4 Sacred Beej Akshara Yantra) */}
+        {currentTab === 'secret-yantra' && (
+          <SecretYantraPage
+            lang={lang as Language}
+            onNavigateHome={() => handleNavigate('home')}
+            onNavigateToPage={(p) => handleNavigate(p)}
+            onOpenBooking={handleOpenBooking}
+          />
+        )}
+
         {/* ROUTE 3: Yantras as per Date of Birth */}
         {currentTab === 'dob-yantras' && (
           <DobYantrasPage
@@ -571,8 +599,40 @@ function MainAppContent() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                  {/* Card 1: Yantra Healings */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {/* Card 1: Special Secret Yantra (NEW Featured 4x4 Beej Akshara Sanctum) */}
+                  <div
+                    onClick={() => handleNavigate('secret-yantra')}
+                    className="cursor-pointer bg-gradient-to-br from-[#2a170c] via-[#3c2111] to-[#24130a] text-amber-50 rounded-2xl p-4 border-2 border-amber-500/80 hover:border-amber-300 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <div className="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/70 bg-[#f4efe7] shrink-0 group-hover:scale-105 transition-transform">
+                          <img
+                            src="/assets/aistudio/yantra_1d4bea35.jpg"
+                            alt="Special Secret Yantra"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-950 bg-amber-400 px-2 py-0.5 rounded">
+                          {lang === 'hi' ? 'गुप्त सिद्ध यंत्र' : 'Secret 4×4 Beej'}
+                        </span>
+                      </div>
+                      <h3 className="font-sacred font-bold text-amber-100 text-sm mt-1 group-hover:text-amber-300 leading-snug">
+                        {lang === 'hi' ? 'विशेष गुप्त सिद्ध यंत्र' : 'Special Secret Yantra'}
+                      </h3>
+                      <p className="text-[11px] text-amber-100/80 mt-1 line-clamp-2">
+                        {lang === 'hi'
+                          ? '16 कोष्ठों का दुर्लभ देवनागरी बीज अक्षर महायंत्र, आभामंडल रक्षा व साधना विधि।'
+                          : 'Rare 16-chamber Devanagari Beej Akshara Yantra for subtle protection & inner clarity.'}
+                      </p>
+                    </div>
+                    <div className="mt-3 text-[11px] font-bold text-amber-300 flex items-center gap-1">
+                      <span>{lang === 'hi' ? 'विशेष पृष्ठ देखें →' : 'Open Secret Yantra →'}</span>
+                    </div>
+                  </div>
+
+                  {/* Card 2: Yantra Healings */}
                   <div
                     onClick={() => handleNavigate('yantra-healings')}
                     className="cursor-pointer bg-white rounded-2xl p-4 border-2 border-amber-200 hover:border-amber-600 shadow-2xs hover:shadow-md transition-all group flex flex-col justify-between"
@@ -596,7 +656,7 @@ function MainAppContent() {
                     </div>
                   </div>
 
-                  {/* Card 2: Special Yantras */}
+                  {/* Card 3: Special Yantras */}
                   <div
                     onClick={() => handleNavigate('special-yantras')}
                     className="cursor-pointer bg-white rounded-2xl p-4 border-2 border-amber-200 hover:border-amber-600 shadow-2xs hover:shadow-md transition-all group flex flex-col justify-between"

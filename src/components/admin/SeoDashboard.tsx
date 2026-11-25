@@ -636,6 +636,25 @@ export const SeoDashboard: React.FC<SeoDashboardProps> = ({ onBack }) => {
                     placeholder="G-XXXXXXXXXX"
                     className="w-full px-3.5 py-2 rounded-xl bg-stone-950 border border-stone-800 text-xs font-mono text-stone-200 focus:border-amber-500 outline-none"
                   />
+                  <p className="text-[10px] text-stone-500 mt-1">
+                    एक बार सेट करने पर पूरी React वेबसाइट के सभी पेज GA4 में ट्रैक होंगे (SPA Enhanced Measurement)।
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-stone-300 mb-1">
+                    Cloudflare Web Analytics Token (वैकल्पिक)
+                  </label>
+                  <input
+                    type="text"
+                    value={seoConfig.cloudflareBeaconToken || ''}
+                    onChange={(e) => setSeoConfig({ ...seoConfig, cloudflareBeaconToken: e.target.value })}
+                    placeholder="e.g., 8a1b2c3d4e5f..."
+                    className="w-full px-3.5 py-2 rounded-xl bg-stone-950 border border-stone-800 text-xs font-mono text-stone-200 focus:border-amber-500 outline-none"
+                  />
+                  <p className="text-[10px] text-stone-500 mt-1">
+                    Privacy-friendly Cloudflare Analytics (Country, Referrer, Browser, Device) हेतु Beacon Token।
+                  </p>
                 </div>
 
                 <div>

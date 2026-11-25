@@ -220,6 +220,7 @@ export interface SiteSeoConfig {
   googleVerificationCode?: string;
   bingVerificationCode?: string;
   ga4MeasurementId?: string;
+  cloudflareBeaconToken?: string;
   gtmId?: string;
   clarityId?: string;
   indexNowKey?: string;
@@ -266,9 +267,25 @@ export interface ReviewItem {
 
 export interface VisitorAnalyticsStats {
   totalVisits: number;
+  totalPageViews?: number;
   uniqueVisitors: number;
   todayVisits: number;
+  weeklyVisits?: number;
+  monthlyVisits?: number;
   activeNow: number;
+  dailyTrend?: Array<{
+    date: string;
+    visits: number;
+    pageViews: number;
+  }>;
+  countryBreakdown?: Record<string, number>;
+  cityBreakdown?: Record<string, number>;
+  pageViewsBreakdown?: Record<string, number>;
+  landingPagesBreakdown?: Record<string, number>;
+  referrerBreakdown?: Record<string, number>;
+  browserBreakdown?: Record<string, number>;
+  osBreakdown?: Record<string, number>;
+  searchTermsBreakdown?: Record<string, number>;
   deviceBreakdown: {
     mobile: number;
     desktop: number;
@@ -281,8 +298,14 @@ export interface VisitorAnalyticsStats {
     timestamp: string;
     path: string;
     device: string;
+    browser?: string;
+    os?: string;
+    country?: string;
+    city?: string;
     lang: string;
     referrer: string;
+    isLanding?: boolean;
   }>;
 }
+
 

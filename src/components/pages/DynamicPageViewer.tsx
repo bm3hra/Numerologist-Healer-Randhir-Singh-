@@ -241,19 +241,21 @@ export const DynamicPageViewer: React.FC<DynamicPageViewerProps> = ({
 
               {/* SINGLE IMAGE BLOCK */}
               {block.type === 'image' && (
-                <div className="text-center space-y-2">
-                  <div className="rounded-2xl overflow-hidden shadow-xl border border-amber-900/10 bg-white">
-                    <img
-                      src={block.imageUrl}
-                      alt={block.imageAlt || page.title}
-                      className="w-full max-h-[550px] object-cover mx-auto"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/Certificate Celebration Ceremony.png';
-                      }}
-                    />
+                <div className="text-center space-y-2.5">
+                  <div className="rounded-2xl overflow-hidden shadow-xl border-2 border-amber-300/80 bg-gradient-to-br from-[#3b2113] via-[#5a331d] to-[#2c170d] p-3 sm:p-5 max-w-2xl mx-auto">
+                    <div className="rounded-xl overflow-hidden bg-[#f4efe7] border border-amber-200/70">
+                      <img
+                        src={block.imageUrl}
+                        alt={block.imageAlt || page.title}
+                        className="w-full max-h-[560px] object-contain mx-auto block"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/Certificate Celebration Ceremony.png';
+                        }}
+                      />
+                    </div>
                   </div>
                   {block.title && (
-                    <p className="text-xs text-stone-600 italic font-serif">
+                    <p className="text-xs sm:text-sm text-amber-900 font-semibold italic font-serif">
                       {block.title}
                     </p>
                   )}

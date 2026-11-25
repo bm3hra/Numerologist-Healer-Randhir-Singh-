@@ -42,8 +42,9 @@ const DEFAULT_SEO_SETTINGS = {
   googleVerificationCode: 'WkzCjX77KiYZosK1_LrMXODFi-Gf7wT_ecx-TqeUO9A',
   bingVerificationCode: '',
   ga4MeasurementId: '',
+  cloudflareBeaconToken: '',
   gtmId: '',
-  clarityId: '',
+  clarityId: 'zj1o4bqgm8',
   indexNowKey: 'destiny-indexnow-key-2026',
   enableDynamicSitemap: true,
   enableIndexNow: true,
@@ -1226,6 +1227,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
       { path: '', priority: '1.0', changefreq: 'daily' },
       { path: 'pages/yantra-healings', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/special-yantras', priority: '0.85', changefreq: 'monthly' },
+      { path: 'secret-yantra', priority: '0.88', changefreq: 'monthly' },
       { path: 'pages/dob-yantras', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/kundli-milan', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/and-more', priority: '0.80', changefreq: 'monthly' },
@@ -1303,41 +1305,251 @@ app.get('/api/seo/settings', (req: Request, res: Response) => {
   res.json(seo);
 });
 
+const COUNTRY_CODE_NAMES: Record<string, string> = {
+  IN: 'India',
+  US: 'United States',
+  GB: 'United Kingdom',
+  UK: 'United Kingdom',
+  AE: 'United Arab Emirates',
+  CA: 'Canada',
+  AU: 'Australia',
+  SG: 'Singapore',
+  DE: 'Germany',
+  FR: 'France',
+  NL: 'Netherlands',
+  NP: 'Nepal',
+  BD: 'Bangladesh',
+  LK: 'Sri Lanka',
+  MY: 'Malaysia',
+  NZ: 'New Zealand',
+  SA: 'Saudi Arabia',
+  QA: 'Qatar',
+  OM: 'Oman',
+  KW: 'Kuwait',
+  JP: 'Japan',
+  IT: 'Italy',
+  ES: 'Spain',
+  BR: 'Brazil',
+  ZA: 'South Africa',
+  ID: 'Indonesia',
+  TH: 'Thailand',
+  PH: 'Philippines',
+  CH: 'Switzerland',
+  SE: 'Sweden',
+  IE: 'Ireland'
+};
+
+const TIMEZONE_GEO_FALLBACK: Record<string, { country: string; city: string }> = {
+  'Asia/Kolkata': { country: 'India', city: 'India (IST)' },
+  'Asia/Calcutta': { country: 'India', city: 'India (IST)' },
+  'Asia/Dubai': { country: 'United Arab Emirates', city: 'Dubai' },
+  'Asia/Singapore': { country: 'Singapore', city: 'Singapore' },
+  'Asia/Kathmandu': { country: 'Nepal', city: 'Kathmandu' },
+  'Asia/Dhaka': { country: 'Bangladesh', city: 'Dhaka' },
+  'Asia/Colombo': { country: 'Sri Lanka', city: 'Colombo' },
+  'Asia/Tokyo': { country: 'Japan', city: 'Tokyo' },
+  'Asia/Kuala_Lumpur': { country: 'Malaysia', city: 'Kuala Lumpur' },
+  'Asia/Riyadh': { country: 'Saudi Arabia', city: 'Riyadh' },
+  'Europe/London': { country: 'United Kingdom', city: 'London' },
+  'Europe/Berlin': { country: 'Germany', city: 'Berlin' },
+  'Europe/Paris': { country: 'France', city: 'Paris' },
+  'Europe/Amsterdam': { country: 'Netherlands', city: 'Amsterdam' },
+  'Europe/Madrid': { country: 'Spain', city: 'Madrid' },
+  'America/New_York': { country: 'United States', city: 'New York' },
+  'America/Chicago': { country: 'United States', city: 'Chicago' },
+  'America/Denver': { country: 'United States', city: 'Denver' },
+  'America/Los_Angeles': { country: 'United States', city: 'Los Angeles' },
+  'America/Toronto': { country: 'Canada', city: 'Toronto' },
+  'America/Vancouver': { country: 'Canada', city: 'Vancouver' },
+  'Australia/Sydney': { country: 'Australia', city: 'Sydney' },
+  'Australia/Melbourne': { country: 'Australia', city: 'Melbourne' },
+  'Pacific/Auckland': { country: 'New Zealand', city: 'Auckland' }
+};
+
+function resolveVisitorGeo(req: Request, rawTimezone?: string): { country: string; city: string } {
+  const headerCountryRaw = String(
+    req.headers['cf-ipcountry'] ||
+      req.headers['x-appengine-country'] ||
+      req.headers['x-vercel-ip-country'] ||
+      req.headers['x-country-code'] ||
+      ''
+  )
+    .trim()
+    .toUpperCase();
+
+  const headerCityRaw = String(
+    req.headers['x-appengine-city'] ||
+      req.headers['cf-ipcity'] ||
+      req.headers['x-vercel-ip-city'] ||
+      ''
+  ).trim();
+
+  let country = '';
+  let city = '';
+
+  if (headerCountryRaw && headerCountryRaw !== 'ZZ' && headerCountryRaw !== 'XX' && headerCountryRaw !== 'T1') {
+    country = COUNTRY_CODE_NAMES[headerCountryRaw] || headerCountryRaw;
+  }
+
+  if (headerCityRaw && headerCityRaw !== '?' && headerCityRaw.toLowerCase() !== 'unknown') {
+    try {
+      const decoded = decodeURIComponent(headerCityRaw);
+      city = decoded
+        .split(/\s+/)
+        .map((w) => (w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ''))
+        .join(' ')
+        .slice(0, 60);
+    } catch {
+      city = headerCityRaw.slice(0, 60);
+    }
+  }
+
+  const tz = typeof rawTimezone === 'string' ? rawTimezone.trim() : '';
+  if (!country && tz) {
+    if (TIMEZONE_GEO_FALLBACK[tz]) {
+      country = TIMEZONE_GEO_FALLBACK[tz].country;
+      if (!city) city = TIMEZONE_GEO_FALLBACK[tz].city;
+    } else if (tz.includes('/')) {
+      const parts = tz.split('/');
+      const region = parts[0];
+      const zoneCity = parts[parts.length - 1].replace(/_/g, ' ');
+      if (!city && zoneCity) city = zoneCity;
+      if (region === 'America') country = 'Americas';
+      else if (region === 'Europe') country = 'Europe';
+      else if (region === 'Asia') country = 'Asia';
+      else if (region === 'Australia' || region === 'Pacific') country = 'Oceania';
+      else if (region === 'Africa') country = 'Africa';
+    }
+  }
+
+  return {
+    country: country || 'Unknown',
+    city: city || (country ? `${country} (Approx.)` : 'Unknown')
+  };
+}
+
+function classifyReferrer(rawReferrer?: string, utmSource?: string, reqHost?: string): string {
+  const safeUtm = typeof utmSource === 'string' ? utmSource.trim().toLowerCase() : '';
+  if (safeUtm) {
+    if (safeUtm.includes('google')) return 'Google Search';
+    if (safeUtm.includes('facebook') || safeUtm === 'fb') return 'Facebook';
+    if (safeUtm.includes('instagram') || safeUtm === 'ig') return 'Instagram';
+    if (safeUtm.includes('whatsapp') || safeUtm === 'wa') return 'WhatsApp';
+    if (safeUtm.includes('youtube') || safeUtm === 'yt') return 'YouTube';
+    return safeUtm.slice(0, 40);
+  }
+
+  if (typeof rawReferrer !== 'string' || !rawReferrer.trim() || rawReferrer.trim() === 'Direct') {
+    return 'Direct';
+  }
+
+  try {
+    const parsed = new URL(rawReferrer.trim());
+    const host = (parsed.hostname || '').toLowerCase().replace(/^www\./, '');
+    const currentHost = (reqHost || '').toLowerCase().replace(/^www\./, '').split(':')[0];
+    if (!host || (currentHost && host === currentHost)) return 'Direct';
+    if (host.includes('google.')) return 'Google Search';
+    if (host.includes('facebook.') || host === 'fb.com' || host === 'm.facebook.com' || host === 'l.facebook.com') return 'Facebook';
+    if (host.includes('instagram.')) return 'Instagram';
+    if (host.includes('whatsapp.') || host === 'wa.me') return 'WhatsApp';
+    if (host.includes('youtube.') || host === 'youtu.be') return 'YouTube';
+    if (host.includes('bing.')) return 'Bing Search';
+    if (host.includes('yahoo.')) return 'Yahoo Search';
+    if (host.includes('duckduckgo.')) return 'DuckDuckGo';
+    if (host === 't.co' || host.includes('twitter.') || host === 'x.com') return 'X / Twitter';
+    if (host.includes('linkedin.')) return 'LinkedIn';
+    return host.slice(0, 60);
+  } catch {
+    return rawReferrer.trim().slice(0, 60) || 'Direct';
+  }
+}
+
+function getDefaultAnalyticsData() {
+  return {
+    totalVisits: 1005,
+    totalPageViews: 1005,
+    uniqueVisitorsCount: 4,
+    uniqueClientIds: {},
+    dailyVisits: {},
+    dailyPageViews: {},
+    countryBreakdown: {},
+    cityBreakdown: {},
+    pageViewsBreakdown: {},
+    landingPagesBreakdown: {},
+    referrerBreakdown: {},
+    browserBreakdown: {},
+    osBreakdown: {},
+    searchTermsBreakdown: {},
+    deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
+    languageBreakdown: { hi: 3, 'en-us': 3 },
+    activeSessions: {},
+    recentVisits: []
+  };
+}
+
+function buildAnalyticsResponse(data: any) {
+  const now = Date.now();
+  const activeThreshold = now - 10 * 60 * 1000;
+  const activeEntries = Object.entries(data.activeSessions || {}).filter(
+    ([, ts]) => typeof ts === 'number' && ts > activeThreshold
+  );
+  const activeCount = activeEntries.length;
+
+  const todayDate = new Date();
+  const todayStr = todayDate.toISOString().split('T')[0];
+  const dailyVisits = data.dailyVisits || {};
+  const dailyPageViews = data.dailyPageViews || {};
+
+  let weeklyVisits = 0;
+  let monthlyVisits = 0;
+  const dailyTrend: Array<{ date: string; visits: number; pageViews: number }> = [];
+
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(todayDate);
+    d.setDate(todayDate.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    const v = Number(dailyVisits[key] || 0);
+    const pv = Number(dailyPageViews[key] ?? v);
+    monthlyVisits += v;
+    if (i < 7) weeklyVisits += v;
+    if (i < 14) {
+      dailyTrend.push({ date: key, visits: v, pageViews: pv });
+    }
+  }
+
+  const totalVisits = Math.max(1005, data.totalVisits ?? 1005);
+  const totalPageViews = Math.max(totalVisits, data.totalPageViews ?? totalVisits);
+
+  return {
+    success: true,
+    totalVisits,
+    totalPageViews,
+    uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds || {}).length,
+    todayVisits: Number(dailyVisits[todayStr] || 0),
+    weeklyVisits,
+    monthlyVisits,
+    activeNow: activeCount,
+    dailyTrend,
+    countryBreakdown: data.countryBreakdown || {},
+    cityBreakdown: data.cityBreakdown || {},
+    pageViewsBreakdown: data.pageViewsBreakdown || {},
+    landingPagesBreakdown: data.landingPagesBreakdown || {},
+    referrerBreakdown: data.referrerBreakdown || {},
+    browserBreakdown: data.browserBreakdown || {},
+    osBreakdown: data.osBreakdown || {},
+    searchTermsBreakdown: data.searchTermsBreakdown || {},
+    deviceBreakdown: data.deviceBreakdown || { mobile: 0, desktop: 0, tablet: 0 },
+    languageBreakdown: data.languageBreakdown || {},
+    lastVisitAt: data.recentVisits?.[0]?.timestamp || new Date().toISOString(),
+    recentVisits: (data.recentVisits || []).slice(0, 40)
+  };
+}
+
 // GET /api/analytics/stats - Public actual visitor statistics
 app.get('/api/analytics/stats', (req: Request, res: Response) => {
   try {
-    const data = readJsonFile<any>(visitorAnalyticsFile, {
-      totalVisits: 1005,
-      uniqueVisitorsCount: 4,
-      uniqueClientIds: {},
-      dailyVisits: {},
-      deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
-      languageBreakdown: { hi: 3, 'en-us': 3 },
-      activeSessions: {},
-      recentVisits: []
-    });
-
-    const now = Date.now();
-    const activeThreshold = now - 10 * 60 * 1000;
-    const activeEntries = Object.entries(data.activeSessions || {}).filter(
-      ([, ts]) => typeof ts === 'number' && ts > activeThreshold
-    );
-    const activeCount = activeEntries.length;
-
-    const todayStr = new Date().toISOString().split('T')[0];
-    const todayVisits = data.dailyVisits?.[todayStr] ?? 0;
-
-    res.json({
-      success: true,
-      totalVisits: Math.max(1005, data.totalVisits ?? 1005),
-      uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds || {}).length,
-      todayVisits,
-      activeNow: activeCount,
-      deviceBreakdown: data.deviceBreakdown || { mobile: 0, desktop: 0, tablet: 0 },
-      languageBreakdown: data.languageBreakdown || {},
-      lastVisitAt: data.recentVisits?.[0]?.timestamp || new Date().toISOString(),
-      recentVisits: (data.recentVisits || []).slice(0, 15)
-    });
+    const data = readJsonFile<any>(visitorAnalyticsFile, getDefaultAnalyticsData());
+    res.json(buildAnalyticsResponse(data));
   } catch (err: any) {
     console.error('Error fetching visitor stats:', err);
     res.status(500).json({ error: 'Failed to fetch visitor statistics' });
@@ -1350,16 +1562,7 @@ app.post('/api/analytics/heartbeat', (req: Request, res: Response) => {
     const { clientId } = req.body || {};
     const safeClientId = typeof clientId === 'string' && clientId.trim() ? clientId.trim().slice(0, 80) : '';
 
-    const data = readJsonFile<any>(visitorAnalyticsFile, {
-      totalVisits: 1005,
-      uniqueVisitorsCount: 4,
-      uniqueClientIds: {},
-      dailyVisits: {},
-      deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
-      languageBreakdown: { hi: 3, 'en-us': 3 },
-      activeSessions: {},
-      recentVisits: []
-    });
+    const data = readJsonFile<any>(visitorAnalyticsFile, getDefaultAnalyticsData());
 
     const now = Date.now();
     if (!data.activeSessions) data.activeSessions = {};
@@ -1380,61 +1583,91 @@ app.post('/api/analytics/heartbeat', (req: Request, res: Response) => {
       writeJsonFile(visitorAnalyticsFile, data);
     }
 
-    const activeCount = Object.keys(data.activeSessions).length;
-    const todayStr = new Date().toISOString().split('T')[0];
-
-    res.json({
-      success: true,
-      totalVisits: Math.max(1005, data.totalVisits ?? 1005),
-      uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds || {}).length,
-      todayVisits: data.dailyVisits?.[todayStr] ?? 0,
-      activeNow: activeCount,
-      deviceBreakdown: data.deviceBreakdown || { mobile: 0, desktop: 0, tablet: 0 },
-      languageBreakdown: data.languageBreakdown || {},
-      lastVisitAt: data.recentVisits?.[0]?.timestamp || new Date().toISOString(),
-      recentVisits: (data.recentVisits || []).slice(0, 15)
-    });
+    res.json(buildAnalyticsResponse(data));
   } catch (err: any) {
     console.error('Error processing heartbeat:', err);
     res.status(500).json({ error: 'Failed to process heartbeat' });
   }
 });
 
-// POST /api/analytics/track - Record an actual visit
+// POST /api/analytics/track - Record an actual visit or SPA page view across all website pages
 app.post('/api/analytics/track', (req: Request, res: Response) => {
   try {
-    const { clientId, path: visitPath, lang: visitLang, device, referrer } = req.body || {};
+    const {
+      clientId,
+      isNewSession = true,
+      path: visitPath,
+      lang: visitLang,
+      device,
+      browser,
+      os,
+      referrer,
+      utmSource,
+      searchTerm,
+      timezone
+    } = req.body || {};
+
     const safeClientId = (clientId || `anon_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`).trim().slice(0, 80);
-    const safePath = (visitPath || '/').trim().slice(0, 200);
-    const safeLang = (visitLang || 'en-us').toLowerCase().trim().slice(0, 16);
+    const safePath = (typeof visitPath === 'string' && visitPath.trim() ? visitPath.trim() : '/').slice(0, 200);
+    const safeLang = (typeof visitLang === 'string' && visitLang.trim() ? visitLang.trim().toLowerCase() : 'en-us').slice(0, 16);
     const safeDevice = device === 'Mobile' ? 'Mobile' : device === 'Tablet' ? 'Tablet' : 'Desktop';
+    const safeBrowser = (typeof browser === 'string' && browser.trim() ? browser.trim() : 'Other').slice(0, 40);
+    const safeOs = (typeof os === 'string' && os.trim() ? os.trim() : 'Other').slice(0, 40);
+    const safeReferrer = classifyReferrer(referrer, utmSource, req.headers.host);
+    const { country, city } = resolveVisitorGeo(req, timezone);
+    const safeSearchTerm = typeof searchTerm === 'string' ? searchTerm.trim().slice(0, 100) : '';
 
-    let safeReferrer = 'Direct';
-    if (typeof referrer === 'string' && referrer.trim() && referrer.trim() !== 'Direct') {
-      try {
-        const parsedRef = new URL(referrer.trim());
-        safeReferrer = parsedRef.hostname || 'Direct';
-      } catch {
-        safeReferrer = referrer.trim().slice(0, 60);
-      }
-    }
-
-    const data = readJsonFile<any>(visitorAnalyticsFile, {
-      totalVisits: 1005,
-      uniqueVisitorsCount: 4,
-      uniqueClientIds: {},
-      dailyVisits: {},
-      deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
-      languageBreakdown: { hi: 3, 'en-us': 3 },
-      activeSessions: {},
-      recentVisits: []
-    });
+    const data = readJsonFile<any>(visitorAnalyticsFile, getDefaultAnalyticsData());
 
     const now = Date.now();
     const isoNow = new Date().toISOString();
     const todayStr = isoNow.split('T')[0];
 
-    data.totalVisits = Math.max(1005, data.totalVisits || 1005) + 1;
+    const isLandingVisit = isNewSession !== false;
+
+    // Ensure baseline fields exist
+    data.totalVisits = Math.max(1005, data.totalVisits || 1005);
+    data.totalPageViews = Math.max(data.totalVisits, data.totalPageViews || data.totalVisits);
+
+    if (!data.dailyVisits) data.dailyVisits = {};
+    if (!data.dailyPageViews) data.dailyPageViews = {};
+    if (!data.pageViewsBreakdown) data.pageViewsBreakdown = {};
+    if (!data.landingPagesBreakdown) data.landingPagesBreakdown = {};
+    if (!data.countryBreakdown) data.countryBreakdown = {};
+    if (!data.cityBreakdown) data.cityBreakdown = {};
+    if (!data.referrerBreakdown) data.referrerBreakdown = {};
+    if (!data.browserBreakdown) data.browserBreakdown = {};
+    if (!data.osBreakdown) data.osBreakdown = {};
+    if (!data.searchTermsBreakdown) data.searchTermsBreakdown = {};
+    if (!data.deviceBreakdown) data.deviceBreakdown = { mobile: 0, desktop: 0, tablet: 0 };
+    if (!data.languageBreakdown) data.languageBreakdown = {};
+
+    // Always record Page View for every visited page/route
+    data.totalPageViews += 1;
+    data.dailyPageViews[todayStr] = (data.dailyPageViews[todayStr] || 0) + 1;
+    data.pageViewsBreakdown[safePath] = (data.pageViewsBreakdown[safePath] || 0) + 1;
+
+    if (safeSearchTerm) {
+      data.searchTermsBreakdown[safeSearchTerm] = (data.searchTermsBreakdown[safeSearchTerm] || 0) + 1;
+    }
+
+    // Only increment visitor session & demographics once per session (landing visit)
+    if (isLandingVisit) {
+      data.totalVisits += 1;
+      data.dailyVisits[todayStr] = (data.dailyVisits[todayStr] || 0) + 1;
+      data.landingPagesBreakdown[safePath] = (data.landingPagesBreakdown[safePath] || 0) + 1;
+      data.countryBreakdown[country] = (data.countryBreakdown[country] || 0) + 1;
+      data.cityBreakdown[city] = (data.cityBreakdown[city] || 0) + 1;
+      data.referrerBreakdown[safeReferrer] = (data.referrerBreakdown[safeReferrer] || 0) + 1;
+      data.browserBreakdown[safeBrowser] = (data.browserBreakdown[safeBrowser] || 0) + 1;
+      data.osBreakdown[safeOs] = (data.osBreakdown[safeOs] || 0) + 1;
+
+      if (safeDevice === 'Mobile') data.deviceBreakdown.mobile = (data.deviceBreakdown.mobile || 0) + 1;
+      else if (safeDevice === 'Tablet') data.deviceBreakdown.tablet = (data.deviceBreakdown.tablet || 0) + 1;
+      else data.deviceBreakdown.desktop = (data.deviceBreakdown.desktop || 0) + 1;
+
+      data.languageBreakdown[safeLang] = (data.languageBreakdown[safeLang] || 0) + 1;
+    }
 
     if (!data.uniqueClientIds) data.uniqueClientIds = {};
     if (!data.uniqueClientIds[safeClientId]) {
@@ -1446,17 +1679,6 @@ app.post('/api/analytics/track', (req: Request, res: Response) => {
     } else if (data.uniqueVisitorsCount === undefined) {
       data.uniqueVisitorsCount = Object.keys(data.uniqueClientIds).length;
     }
-
-    if (!data.dailyVisits) data.dailyVisits = {};
-    data.dailyVisits[todayStr] = (data.dailyVisits[todayStr] || 0) + 1;
-
-    if (!data.deviceBreakdown) data.deviceBreakdown = { mobile: 0, desktop: 0, tablet: 0 };
-    if (safeDevice === 'Mobile') data.deviceBreakdown.mobile = (data.deviceBreakdown.mobile || 0) + 1;
-    else if (safeDevice === 'Tablet') data.deviceBreakdown.tablet = (data.deviceBreakdown.tablet || 0) + 1;
-    else data.deviceBreakdown.desktop = (data.deviceBreakdown.desktop || 0) + 1;
-
-    if (!data.languageBreakdown) data.languageBreakdown = {};
-    data.languageBreakdown[safeLang] = (data.languageBreakdown[safeLang] || 0) + 1;
 
     if (!data.activeSessions) data.activeSessions = {};
     data.activeSessions[safeClientId] = now;
@@ -1470,32 +1692,25 @@ app.post('/api/analytics/track', (req: Request, res: Response) => {
 
     if (!Array.isArray(data.recentVisits)) data.recentVisits = [];
     data.recentVisits.unshift({
-      id: `v_${Date.now()}`,
+      id: `v_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
       timestamp: isoNow,
       path: safePath,
       device: safeDevice,
+      browser: safeBrowser,
+      os: safeOs,
+      country,
+      city,
       lang: safeLang,
-      referrer: safeReferrer
+      referrer: safeReferrer,
+      isLanding: isLandingVisit
     });
-    if (data.recentVisits.length > 30) {
-      data.recentVisits = data.recentVisits.slice(0, 30);
+    if (data.recentVisits.length > 50) {
+      data.recentVisits = data.recentVisits.slice(0, 50);
     }
 
     writeJsonFile(visitorAnalyticsFile, data);
 
-    const activeCount = Object.keys(data.activeSessions).length;
-
-    res.json({
-      success: true,
-      totalVisits: data.totalVisits,
-      uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds).length,
-      todayVisits: data.dailyVisits[todayStr] ?? 0,
-      activeNow: activeCount,
-      deviceBreakdown: data.deviceBreakdown,
-      languageBreakdown: data.languageBreakdown,
-      lastVisitAt: isoNow,
-      recentVisits: data.recentVisits.slice(0, 15)
-    });
+    res.json(buildAnalyticsResponse(data));
   } catch (err: any) {
     console.error('Error tracking visit:', err);
     res.status(500).json({ error: 'Failed to record visit' });
@@ -1522,21 +1737,13 @@ app.post('/api/admin/analytics/add', requireAdmin, (req: Request, res: Response)
         ? visitorNote.trim().slice(0, 80)
         : 'Admin Manual Entry';
 
-    const data = readJsonFile<any>(visitorAnalyticsFile, {
-      totalVisits: 1005,
-      uniqueVisitorsCount: 4,
-      uniqueClientIds: {},
-      dailyVisits: {},
-      deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
-      languageBreakdown: { hi: 3, 'en-us': 3 },
-      activeSessions: {},
-      recentVisits: []
-    });
+    const data = readJsonFile<any>(visitorAnalyticsFile, getDefaultAnalyticsData());
 
     const isoNow = new Date().toISOString();
     const todayStr = isoNow.split('T')[0];
 
     data.totalVisits = Math.max(1005, data.totalVisits || 1005) + safeCount;
+    data.totalPageViews = Math.max(data.totalVisits, (data.totalPageViews || data.totalVisits) + safeCount);
 
     if (countAsUnique) {
       data.uniqueVisitorsCount =
@@ -1544,9 +1751,18 @@ app.post('/api/admin/analytics/add', requireAdmin, (req: Request, res: Response)
     }
 
     if (!data.dailyVisits) data.dailyVisits = {};
+    if (!data.dailyPageViews) data.dailyPageViews = {};
     if (includeInToday) {
       data.dailyVisits[todayStr] = (data.dailyVisits[todayStr] || 0) + safeCount;
+      data.dailyPageViews[todayStr] = (data.dailyPageViews[todayStr] || 0) + safeCount;
     }
+
+    if (!data.countryBreakdown) data.countryBreakdown = {};
+    data.countryBreakdown['India'] = (data.countryBreakdown['India'] || 0) + safeCount;
+    if (!data.cityBreakdown) data.cityBreakdown = {};
+    data.cityBreakdown['Jaipur'] = (data.cityBreakdown['Jaipur'] || 0) + safeCount;
+    if (!data.referrerBreakdown) data.referrerBreakdown = {};
+    data.referrerBreakdown['Offline / Clinic'] = (data.referrerBreakdown['Offline / Clinic'] || 0) + safeCount;
 
     if (!data.deviceBreakdown) data.deviceBreakdown = { mobile: 0, desktop: 0, tablet: 0 };
     if (safeDevice === 'Mobile') data.deviceBreakdown.mobile = (data.deviceBreakdown.mobile || 0) + safeCount;
@@ -1562,34 +1778,24 @@ app.post('/api/admin/analytics/add', requireAdmin, (req: Request, res: Response)
       timestamp: isoNow,
       path: `/manual (+${safeCount}) · ${safeNote}`,
       device: safeDevice,
+      browser: 'Clinic Entry',
+      os: 'Offline',
+      country: 'India',
+      city: 'Jaipur',
       lang: safeLang,
-      referrer: 'Admin Panel'
+      referrer: 'Admin Panel',
+      isLanding: true
     });
-    if (data.recentVisits.length > 30) {
-      data.recentVisits = data.recentVisits.slice(0, 30);
+    if (data.recentVisits.length > 50) {
+      data.recentVisits = data.recentVisits.slice(0, 50);
     }
 
     writeJsonFile(visitorAnalyticsFile, data);
 
-    const now = Date.now();
-    const activeThreshold = now - 10 * 60 * 1000;
-    const activeCount = Object.entries(data.activeSessions || {}).filter(
-      ([, ts]) => typeof ts === 'number' && ts > activeThreshold
-    ).length;
-
     res.json({
       success: true,
       message: `डेटाबेस में +${safeCount} विज़िटर सफलतापूर्वक जोड़े गए (कुल विज़िट्स: ${data.totalVisits})।`,
-      stats: {
-        totalVisits: data.totalVisits,
-        uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds || {}).length,
-        todayVisits: data.dailyVisits[todayStr] ?? 0,
-        activeNow: activeCount,
-        deviceBreakdown: data.deviceBreakdown,
-        languageBreakdown: data.languageBreakdown,
-        lastVisitAt: isoNow,
-        recentVisits: data.recentVisits.slice(0, 15)
-      }
+      stats: buildAnalyticsResponse(data)
     });
   } catch (err: any) {
     console.error('Error adding manual visitors:', err);
@@ -1602,22 +1808,14 @@ app.patch('/api/admin/analytics/update', requireAdmin, (req: Request, res: Respo
   try {
     const { totalVisits, uniqueVisitors, todayVisits } = req.body || {};
 
-    const data = readJsonFile<any>(visitorAnalyticsFile, {
-      totalVisits: 1005,
-      uniqueVisitorsCount: 4,
-      uniqueClientIds: {},
-      dailyVisits: {},
-      deviceBreakdown: { mobile: 4, desktop: 2, tablet: 0 },
-      languageBreakdown: { hi: 3, 'en-us': 3 },
-      activeSessions: {},
-      recentVisits: []
-    });
+    const data = readJsonFile<any>(visitorAnalyticsFile, getDefaultAnalyticsData());
 
     const isoNow = new Date().toISOString();
     const todayStr = isoNow.split('T')[0];
 
     if (totalVisits !== undefined && totalVisits !== null && !Number.isNaN(Number(totalVisits))) {
       data.totalVisits = Math.max(1005, Math.round(Number(totalVisits)));
+      data.totalPageViews = Math.max(data.totalVisits, data.totalPageViews || data.totalVisits);
     }
     if (uniqueVisitors !== undefined && uniqueVisitors !== null && !Number.isNaN(Number(uniqueVisitors))) {
       data.uniqueVisitorsCount = Math.max(0, Math.round(Number(uniqueVisitors)));
@@ -1629,25 +1827,10 @@ app.patch('/api/admin/analytics/update', requireAdmin, (req: Request, res: Respo
 
     writeJsonFile(visitorAnalyticsFile, data);
 
-    const now = Date.now();
-    const activeThreshold = now - 10 * 60 * 1000;
-    const activeCount = Object.entries(data.activeSessions || {}).filter(
-      ([, ts]) => typeof ts === 'number' && ts > activeThreshold
-    ).length;
-
     res.json({
       success: true,
       message: `काउंटर डेटाबेस में अपडेट किया गया (कुल विज़िट्स: ${data.totalVisits})।`,
-      stats: {
-        totalVisits: Math.max(1005, data.totalVisits ?? 1005),
-        uniqueVisitors: data.uniqueVisitorsCount ?? Object.keys(data.uniqueClientIds || {}).length,
-        todayVisits: data.dailyVisits?.[todayStr] ?? 0,
-        activeNow: activeCount,
-        deviceBreakdown: data.deviceBreakdown || { mobile: 0, desktop: 0, tablet: 0 },
-        languageBreakdown: data.languageBreakdown || {},
-        lastVisitAt: data.recentVisits?.[0]?.timestamp || isoNow,
-        recentVisits: (data.recentVisits || []).slice(0, 15)
-      }
+      stats: buildAnalyticsResponse(data)
     });
   } catch (err: any) {
     console.error('Error updating visitor counters:', err);
@@ -1655,17 +1838,46 @@ app.patch('/api/admin/analytics/update', requireAdmin, (req: Request, res: Respo
   }
 });
 
-// POST /api/admin/seo-settings - Admin update SEO configuration
+// POST /api/admin/seo-settings - Admin update SEO & Analytics configuration
 app.post('/api/admin/seo-settings', requireAdmin, (req: Request, res: Response) => {
   try {
     const current = readJsonFile<any>(seoSettingsFile, DEFAULT_SEO_SETTINGS);
+    const incoming = { ...(req.body || {}) };
+
+    if (typeof incoming.ga4MeasurementId === 'string') {
+      const cleanedGa4 = incoming.ga4MeasurementId.trim().toUpperCase();
+      if (cleanedGa4 && !/^G-[A-Z0-9]{6,16}$/.test(cleanedGa4)) {
+        res.status(400).json({ error: 'Invalid GA4 Measurement ID format. Expected format: G-XXXXXXXXXX' });
+        return;
+      }
+      incoming.ga4MeasurementId = cleanedGa4;
+    }
+
+    if (typeof incoming.cloudflareBeaconToken === 'string') {
+      const cleanedCf = incoming.cloudflareBeaconToken.trim();
+      if (cleanedCf && !/^[a-fA-F0-9]{16,64}$/.test(cleanedCf)) {
+        res.status(400).json({ error: 'Invalid Cloudflare Web Analytics token format (hex string expected).' });
+        return;
+      }
+      incoming.cloudflareBeaconToken = cleanedCf;
+    }
+
+    if (typeof incoming.clarityId === 'string') {
+      const cleanedClarity = incoming.clarityId.trim();
+      if (cleanedClarity && !/^[a-zA-Z0-9]{6,20}$/.test(cleanedClarity)) {
+        res.status(400).json({ error: 'Invalid Microsoft Clarity Project ID format.' });
+        return;
+      }
+      incoming.clarityId = cleanedClarity;
+    }
+
     const updated = {
       ...current,
-      ...req.body,
+      ...incoming,
       lastSitemapUpdate: new Date().toISOString()
     };
     writeJsonFile(seoSettingsFile, updated);
-    res.json({ success: true, message: 'SEO सेटिंग्स सफलतापूर्वक अपडेट की गईं।', settings: updated });
+    res.json({ success: true, message: 'SEO व Analytics सेटिंग्स सफलतापूर्वक अपडेट की गईं।', settings: updated });
   } catch (err: any) {
     console.error('Error updating SEO settings:', err);
     res.status(500).json({ error: 'SEO सेटिंग्स सहेजने में विफल।' });

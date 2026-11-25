@@ -17,6 +17,7 @@ import { SeoDashboard } from './SeoDashboard';
 import { DuplicateCleaner } from './DuplicateCleaner';
 import { ReviewsManager } from './ReviewsManager';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
+import { VisitorAnalyticsDashboard } from './VisitorAnalyticsDashboard';
 import { ExternalVisitorCounter } from '../ExternalVisitorCounter';
 import {
   FileText,
@@ -113,8 +114,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [filterCategory, setFilterCategory] = useState<'all' | 'homepage' | 'dedicated' | 'service' | 'custom'>('all');
   const [filterMediaType, setFilterMediaType] = useState<'all' | 'photos' | 'videos'>('all');
 
-  // Modes: dashboard | builder | media | settings | seo | duplicates | reviews
-  const [viewMode, setViewMode] = useState<'dashboard' | 'builder' | 'media' | 'settings' | 'seo' | 'duplicates' | 'reviews'>('dashboard');
+  // Modes: dashboard | builder | media | settings | seo | duplicates | reviews | analytics
+  const [viewMode, setViewMode] = useState<'dashboard' | 'builder' | 'media' | 'settings' | 'seo' | 'duplicates' | 'reviews' | 'analytics'>('dashboard');
   const [pageToEdit, setPageToEdit] = useState<CMSPage | null>(null);
 
   // Yes / No Delete Confirmation Modal state
@@ -432,6 +433,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     );
   }
 
+  if (viewMode === 'analytics') {
+    return (
+      <VisitorAnalyticsDashboard
+        onBack={() => {
+          setViewMode('dashboard');
+          loadDashboardData();
+        }}
+        onOpenSeo={() => setViewMode('seo')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#0e0e11] text-stone-100 flex flex-col">
       {/* Top Navbar */}
@@ -456,6 +469,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          <button
+            onClick={() => setViewMode('analytics')}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-950/75 hover:bg-cyan-900/75 border border-cyan-500/45 text-cyan-300 text-xs font-bold transition cursor-pointer shadow-xs"
+            title="वेबसाइट विज़िटर एनालिटिक्स डैशबोर्ड (GA4 + Country + City + Pages + Devices)"
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="hidden md:inline">विज़िटर एनालिटिक्स</span>
+          </button>
+
           <button
             onClick={() => setViewMode('reviews')}
             className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition cursor-pointer shadow-xs"
@@ -569,19 +591,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </p>
           </button>
 
-          <div className="bg-stone-900/80 border border-stone-800 rounded-2xl p-4 shadow-sm">
+          <button
+            onClick={() => setViewMode('analytics')}
+            className="text-left bg-stone-900/80 hover:bg-stone-900 border border-stone-800 hover:border-cyan-500/50 rounded-2xl p-4 shadow-sm transition cursor-pointer"
+          >
             <div className="flex items-center justify-between text-stone-400 mb-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider">लाइव विज़िट्स</span>
-              <Activity className="w-4 h-4 text-amber-400" />
+              <Activity className="w-4 h-4 text-cyan-400" />
             </div>
             <p className="text-2xl font-mono font-bold text-amber-300">
               {visitorStats.totalVisits.toLocaleString()}
             </p>
-            <p className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
+            <p className="text-[11px] text-cyan-300 mt-1 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{visitorStats.activeNow} सक्रिय अभी</span>
+              <span>{visitorStats.activeNow} सक्रिय · डैशबोर्ड →</span>
             </p>
-          </div>
+          </button>
 
           <div className="bg-stone-900/80 border border-stone-800 rounded-2xl p-4 shadow-sm">
             <div className="flex items-center justify-between text-stone-400 mb-2">
@@ -674,11 +699,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <span>काउंटर अपडेट / विज़िटर जोड़ें</span>
                 </button>
                 <button
+                  onClick={() => setViewMode('analytics')}
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/45 text-cyan-200 text-xs font-bold transition cursor-pointer"
+                >
+                  <BarChart3 className="w-4 h-4 text-cyan-300" />
+                  <span>पूर्ण Analytics डैशबोर्ड (GA4 + देश/शहर)</span>
+                </button>
+                <button
                   onClick={() => setShowVisitorDetails((prev) => !prev)}
                   className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition cursor-pointer"
                 >
                   <BarChart3 className="w-4 h-4" />
-                  <span>विस्तृत लॉग</span>
+                  <span>त्वरित लॉग</span>
                   {showVisitorDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                 </button>
               </div>

@@ -53,9 +53,6 @@ export interface ActualVisitorStats {
   }>;
 }
 
-// Module-level guard so SPA re-mounts (e.g. returning from /admin or switching language) do not inflate page visit count
-let hasTrackedCurrentPageLoad = false;
-
 function getOrCreateClientId(): string {
   try {
     let clientId = localStorage.getItem('dyd_analytics_client_id') || '';
@@ -123,55 +120,20 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
   }, []);
 
   useEffect(() => {
-    const clientId = getOrCreateClientId();
+    // Central SPA tracker in App.tsx handles recording visits & page views;
+    // Footer refreshes live metrics and keeps the live counter card synced.
+    const initialTimer = setTimeout(() => {
+      refreshLiveStats();
+    }, 450);
 
-    const userAgent = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
-    const isMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
-    const isTablet = /iPad|Tablet/i.test(userAgent);
-    const deviceType = isMobile ? 'Mobile' : isTablet ? 'Tablet' : 'Desktop';
-
-    const initTracking = async () => {
-      if (hasTrackedCurrentPageLoad) {
-        await refreshLiveStats();
-        return;
-      }
-      hasTrackedCurrentPageLoad = true;
-      try {
-        setIsLoadingStats(true);
-        const res = await fetch('/api/analytics/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            clientId,
-            path: typeof window !== 'undefined' ? `${window.location.pathname || '/'}${window.location.hash || ''}` : '/',
-            lang: currentLangCode,
-            device: deviceType,
-            referrer: typeof document !== 'undefined' ? document.referrer || 'Direct' : 'Direct'
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data.totalVisits === 'number') {
-            setStats(data);
-          }
-        } else {
-          await refreshLiveStats();
-        }
-      } catch {
-        await refreshLiveStats();
-      } finally {
-        setIsLoadingStats(false);
-      }
-    };
-
-    initTracking();
-
-    // Poll heartbeat every 25 seconds to keep active session & counts synced live
     const interval = setInterval(() => {
       refreshLiveStats();
     }, 25000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, [refreshLiveStats]);
 
   return (
@@ -291,6 +253,15 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                   className="hover:text-amber-300 transition-colors block"
                 >
                   {lang === 'hi' ? 'विवाह व व्यापार ग्रिड मिलान' : 'Marriage & Business Grid Matching'}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#secret-yantra"
+                  onClick={(e) => { e.preventDefault(); onNavigate('secret-yantra'); }}
+                  className="hover:text-amber-200 text-amber-300 font-semibold transition-colors block"
+                >
+                  {lang === 'hi' ? '★ विशेष गुप्त सिद्ध यंत्र (4×4 बीज अक्षर)' : '★ Special Secret Yantra (4×4 Beej Akshara)'}
                 </a>
               </li>
               <li>
@@ -537,7 +508,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                   <span>{lang === 'hi' ? 'लाइव विज़िटर काउंटर (Live Visitor Counter)' : 'Live Visitor Counter'}</span>
                 </div>
                 <ExternalVisitorCounter />
-                <div className="text-[10px] text-stone-500 font-mono flex items-center gap-1.5">
+                <div className="text-[10px] text-stone-500 font-mono flex flex-wrap items-center justify-center gap-1.5">
                   <span className={`w-1.5 h-1.5 rounded-full ${isLoadingStats ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
                   <a
                     href="https://www.hitwebcounter.com/"
@@ -546,6 +517,15 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                     className="hover:text-amber-400 transition-colors"
                   >
                     {lang === 'hi' ? 'लाइव काउंटर · HitWebCounter #21529388' : 'Live Counter · HitWebCounter #21529388'}
+                  </a>
+                  <span className="text-stone-700">·</span>
+                  <a
+                    href="https://clarity.microsoft.com/projects/view/zj1o4bqgm8/dashboard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky-400/90 hover:text-sky-300 transition-colors"
+                  >
+                    Microsoft Clarity (zj1o4bqgm8)
                   </a>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CMSPage, SiteSeoConfig } from '../../types';
 import { ALL_LANGUAGES, getTranslation, isRtlLanguage } from '../../i18n/languages';
+import { initExternalTrackers } from '../../lib/siteAnalytics';
 
 interface SeoHeadProps {
   currentTab: string;
@@ -19,8 +20,9 @@ const DEFAULT_CONFIG: SiteSeoConfig = {
   googleVerificationCode: 'WkzCjX77KiYZosK1_LrMXODFi-Gf7wT_ecx-TqeUO9A',
   bingVerificationCode: '',
   ga4MeasurementId: '',
+  cloudflareBeaconToken: '',
   gtmId: '',
-  clarityId: '',
+  clarityId: 'zj1o4bqgm8',
   indexNowKey: 'destiny-indexnow-key-2026'
 };
 
@@ -123,6 +125,13 @@ const ROUTE_SEO: Record<string, { titleEn: string; titleHi: string; descEn: stri
     descEn: 'Rare and powerful Vedic yantra matrices consecrated according to your exact birth number alignments.',
     descHi: 'दुर्लभ व सिद्ध वैदिक यंत्र जो आपके जन्म अंकों के साथ तालमेल बिठाकर सफलता का मार्ग प्रशस्त करते हैं।',
     ogImage: '/Certificate Celebration Ceremony.png'
+  },
+  'secret-yantra': {
+    titleEn: 'Special Secret Yantra (4×4 Sacred Beej Akshara Matrix) | Randhir Singh Jaipur',
+    titleHi: 'विशेष गुप्त सिद्ध यंत्र (4×4 देवनागरी बीज अक्षर महायंत्र) | रणधीर सिंह जयपुर',
+    descEn: 'Discover the authentic 16-chamber Special Secret Yantra (4×4 Beej Akshara matrix) consecrated by Numerologist & Healer Randhir Singh in Jaipur for aura protection and spiritual clarity.',
+    descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह (जयपुर) द्वारा संरक्षित 16 कोष्ठों का दुर्लभ विशेष गुप्त सिद्ध बीज अक्षर यंत्र, आभामंडल रक्षा एवं साधना मार्गदर्शन।',
+    ogImage: '/assets/aistudio/yantra_1d4bea35.jpg'
   },
   'dob-yantras': {
     titleEn: 'Date of Birth Yantras · Personalized Numerological Matrices | Randhir Singh',
@@ -274,13 +283,18 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     xDefaultLink.href = subpath ? `${host}/${subpath}` : `${host}/`;
     document.head.appendChild(xDefaultLink);
 
-    // 8. Search Console & Webmaster Verification
+    // 8. Search Console, Webmaster Verification & Global External Analytics (GA4 / Cloudflare)
     if (seoConfig.googleVerificationCode) {
       setMeta('name', 'google-site-verification', seoConfig.googleVerificationCode);
     }
     if (seoConfig.bingVerificationCode) {
       setMeta('name', 'msvalidate.01', seoConfig.bingVerificationCode);
     }
+    initExternalTrackers({
+      ga4MeasurementId: seoConfig.ga4MeasurementId,
+      cloudflareBeaconToken: seoConfig.cloudflareBeaconToken,
+      clarityId: seoConfig.clarityId
+    });
 
     // 9. Schema.org JSON-LD Structured Data
     const schemaId = 'dynamic-seo-schema-script';
