@@ -637,13 +637,13 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
   {
     id: 'page_special_yantras',
     slug: 'special-yantras',
-    title: 'Special Vedic Yantras (Wealth, Protection & Secret Yantra)',
-    titleHi: 'विशेष वैदिक यंत्र एवं गुप्त सिद्ध यंत्र (Special Yantras)',
+    title: 'Special Vedic Yantras (Wealth, Protection & Sacred Yantra)',
+    titleHi: 'विशेष वैदिक यंत्र एवं पवित्र सिद्ध यंत्र (Special Yantras)',
     category: 'dedicated',
     isSystemPage: true,
     status: 'published',
-    seoTitle: 'विशेष एवं दुर्लभ वैदिक यंत्र · Special Secret Yantra | Randhir Singh',
-    seoDescription: 'धन, व्यापारिक समृद्धि और घर की सुरक्षा हेतु अभिमंत्रित विशेष गुप्त 4×4 बीज अक्षर वैदिक यंत्र, कुबेर यंत्र, महालक्ष्मी यंत्र और सुरक्षा कवच।',
+    seoTitle: 'विशेष एवं दुर्लभ वैदिक यंत्र · Special Sacred Yantra | Randhir Singh',
+    seoDescription: 'धन, व्यापारिक समृद्धि और घर की सुरक्षा हेतु अभिमंत्रित विशेष पवित्र 4×4 बीज अक्षर वैदिक यंत्र, कुबेर यंत्र, महालक्ष्मी यंत्र और सुरक्षा कवच।',
     ogImage: '/assets/aistudio/Yatra_52d10249.jpeg',
     featuredImage: '/assets/aistudio/Yatra_52d10249.jpeg',
     showInNav: true,
@@ -651,7 +651,7 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
     viewCount: 1650,
     authorEmail: 'admin@randhir.com',
     createdAt: '2026-10-29T00:00:00.000Z',
-    updatedAt: '2026-11-26T07:15:00.000Z',
+    updatedAt: '2026-11-26T09:40:00.000Z',
     blocks: [
       {
         id: 'sy_blk_1',
@@ -660,21 +660,21 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
         subtitle: 'धन, व्यापारिक समृद्धि और घर की सुरक्षा हेतु अभिमंत्रित यंत्र'
       },
       {
-        id: 'sy_blk_secret_img',
+        id: 'sy_blk_sacred_img',
         type: 'image',
         imageUrl: '/assets/aistudio/Yatra_52d10249.jpeg',
-        imageAlt: 'विशेष गुप्त सिद्ध 4×4 बीज अक्षर वैदिक यंत्र — रणधीर सिंह जयपुर',
-        title: '॥ विशेष गुप्त सिद्ध 4×4 बीज अक्षर महायंत्र (Special Secret Yantra) ॥ — अंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह (जयपुर)'
+        imageAlt: 'विशेष पवित्र सिद्ध 4×4 बीज अक्षर वैदिक यंत्र — रणधीर सिंह जयपुर',
+        title: '॥ विशेष पवित्र सिद्ध 4×4 बीज अक्षर महायंत्र (Special Sacred Yantra) ॥ — अंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह (जयपुर)'
       },
       {
-        id: 'sy_blk_secret_desc',
+        id: 'sy_blk_sacred_desc',
         type: 'text',
-        content: '॥ विशेष गुप्त सिद्ध 4×4 बीज अक्षर यंत्र (Special Secret Yantra) ॥\n\nयह 16 कोष्ठों का दुर्लभ देवनागरी बीज-अक्षर महायंत्र (लं · वं · पं · द्रं | दं · लं · यं · मं | शं · बं · गं · नं | मं · लं · नं · मं) भारतीय सनातन परंपरा, श्रीविद्या साधना, शांभवी साधना एवं प्रति-प्रसव साधना की गहन चेतना से जुड़ा एक विशेष अभिमंत्रित यंत्र है।\n\nअंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह (जयपुर) द्वारा प्रत्येक जातक की जन्मतिथि (3×3 लो-शू ग्रिड), ग्रह स्थिति एवं व्यक्तिगत संकल्प के अनुसार इस दुर्लभ गुप्त यंत्र को शुभ मुहूर्त में हिमालयी भोजपत्र (अष्टगंध स्याही) अथवा शुद्ध ताम्र/रजत पत्र पर प्राण-प्रतिष्ठित कर तैयार किया जाता है।\n\nThis rare 16-chamber Devanagari Beej Akshara Special Secret Yantra is consecrated according to your Date of Birth, planetary balance, and personal Sankalpa to cultivate wealth flow, business stability, subtle aura protection, and serene spiritual harmony at home and workplace.'
+        content: '॥ विशेष पवित्र सिद्ध 4×4 बीज अक्षर यंत्र (Special Sacred Yantra) ॥\n\nयह 16 कोष्ठों का दुर्लभ देवनागरी बीज-अक्षर महायंत्र (लं · वं · पं · द्रं | दं · लं · यं · मं | शं · बं · गं · नं | मं · लं · नं · मं) भारतीय सनातन परंपरा, श्रीविद्या साधना, शांभवी साधना एवं प्रति-प्रसव साधना की गहन चेतना से जुड़ा एक विशेष अभिमंत्रित यंत्र है।\n\nअंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह (जयपुर) द्वारा प्रत्येक जातक की जन्मतिथि (3×3 लो-शू ग्रिड), ग्रह स्थिति एवं व्यक्तिगत संकल्प के अनुसार इस दुर्लभ पवित्र यंत्र को शुभ मुहूर्त में हिमालयी भोजपत्र (अष्टगंध स्याही) अथवा शुद्ध ताम्र/रजत पत्र पर प्राण-प्रतिष्ठित कर तैयार किया जाता है।\n\nThis rare 16-chamber Devanagari Beej Akshara Special Sacred Yantra is consecrated according to your Date of Birth, planetary balance, and personal Sankalpa to cultivate wealth flow, business stability, subtle aura protection, and serene spiritual harmony at home and workplace.'
       },
       {
         id: 'sy_blk_benefits',
         type: 'list',
-        title: 'इस विशेष एवं दुर्लभ गुप्त वैदिक यंत्र के प्रमुख लाभ (Key Sacred Benefits)',
+        title: 'इस विशेष एवं दुर्लभ पवित्र वैदिक यंत्र के प्रमुख लाभ (Key Sacred Benefits)',
         items: [
           {
             title: 'धन संचय एवं व्यापारिक समृद्धि (Wealth & Business Growth)',
@@ -705,7 +705,7 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
       {
         id: 'sy_blk_protocol',
         type: 'list',
-        title: 'स्थापना एवं गोपनीय साधना विधि (Authentic Placement & Observance)',
+        title: 'स्थापना एवं पवित्र साधना विधि (Authentic Placement & Observance)',
         items: [
           {
             title: '1. जन्मतिथि एवं संकल्प विश्लेषण',
@@ -713,7 +713,7 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
           },
           {
             title: '2. ईशान कोण या निजी पूजा स्थान में स्थापना',
-            description: 'गुप्त यंत्र की मर्यादा अनुसार इसे घर के उत्तर-पूर्व (ईशान कोण), निजी मंदिर या तिजोरी के पवित्र स्थान में गोपनीयता से स्थापित करें।'
+            description: 'पवित्र यंत्र की मर्यादा अनुसार इसे घर के उत्तर-पूर्व (ईशान कोण), निजी मंदिर या तिजोरी के पवित्र स्थान में शुद्धता व श्रद्धा से स्थापित करें।'
           },
           {
             title: '3. नित्य शांत धूप-दीप एवं स्मरण',
@@ -729,22 +729,22 @@ Through his work, Randhir Singh aims to inspire self-awareness, inner balance, s
         id: 'sy_blk_quote',
         type: 'quote',
         title: 'आध्यात्मिक मर्यादा एवं गुरु-परंपरा संदेश',
-        content: 'गुप्त यंत्र श्रद्धा, गोपनीयता और शुद्ध संकल्प से जागृत होता है — सही मुहूर्त व व्यक्तिगत प्राण-प्रतिष्ठा के साथ स्थापित यंत्र जीवन में शांति, संरक्षण और समृद्धि का सशक्त आधार बनता है।'
+        content: 'पवित्र यंत्र श्रद्धा, शुद्धता और सच्चे संकल्प से जागृत होता है — सही मुहूर्त व व्यक्तिगत प्राण-प्रतिष्ठा के साथ स्थापित यंत्र जीवन में शांति, संरक्षण और समृद्धि का सशक्त आधार बनता है।'
       },
       {
         id: 'sy_blk_booking',
         type: 'booking-card',
-        title: 'व्यक्तिगत अभिमंत्रित विशेष गुप्त वैदिक यंत्र प्राप्त करें',
-        subtitle: 'अपने नाम, जन्मतिथि और संकल्प के अनुसार रणधीर सिंह जी (जयपुर) द्वारा सिद्ध विशेष गुप्त 4×4 बीज अक्षर यंत्र एवं स्थापना मार्गदर्शन बुक करें।',
+        title: 'व्यक्तिगत अभिमंत्रित विशेष पवित्र वैदिक यंत्र प्राप्त करें',
+        subtitle: 'अपने नाम, जन्मतिथि और संकल्प के अनुसार रणधीर सिंह जी (जयपुर) द्वारा सिद्ध विशेष पवित्र 4×4 बीज अक्षर यंत्र एवं स्थापना मार्गदर्शन बुक करें।',
         price: '₹5,100',
         duration: 'व्यक्तिगत प्राण-प्रतिष्ठा · भोजपत्र / ताम्र-पत्र · विश्वभर में उपलब्ध'
       },
       {
         id: 'sy_blk_whatsapp',
         type: 'button',
-        title: 'विशेष गुप्त यंत्र एवं परामर्श हेतु सीधा संपर्क करें',
+        title: 'विशेष पवित्र यंत्र एवं परामर्श हेतु सीधा संपर्क करें',
         buttonText: 'WhatsApp पर रणधीर सिंह जी से मार्गदर्शन लें (+91-9509593150)',
-        buttonLink: 'https://wa.me/919509593150?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B0%E0%A4%A3%E0%A4%A7%E0%A5%80%E0%A4%B0%20%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9%20%E0%A4%9C%E0%A5%80%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%87%E0%A4%B7%20%E0%A4%97%E0%A5%81%E0%A4%AA%E0%A5%8D%E0%A4%A4%20%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A4%BF%E0%A4%95%20%E0%A4%AF%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%20(4x4%20%E0%A4%AC%E0%A5%80%E0%A4%9C%20%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0)%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4',
+        buttonLink: 'https://wa.me/919509593150?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B0%E0%A4%A3%E0%A4%A7%E0%A5%80%E0%A4%B0%20%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9%20%E0%A4%9C%E0%A5%80%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%87%E0%A4%B7%20%E0%A4%AA%E0%A4%B5%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A4%BF%E0%A4%95%20%E0%A4%AF%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%20(4x4%20%E0%A4%AC%E0%A5%80%E0%A4%9C%20%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0)%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4',
         buttonStyle: 'whatsapp'
       }
     ]

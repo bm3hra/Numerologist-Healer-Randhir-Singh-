@@ -257,11 +257,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
               </li>
               <li>
                 <a
-                  href="#secret-yantra"
-                  onClick={(e) => { e.preventDefault(); onNavigate('secret-yantra'); }}
+                  href="#sacred-yantra"
+                  onClick={(e) => { e.preventDefault(); onNavigate('sacred-yantra'); }}
                   className="hover:text-amber-200 text-amber-300 font-semibold transition-colors block"
                 >
-                  {lang === 'hi' ? '★ विशेष गुप्त सिद्ध यंत्र (4×4 बीज अक्षर)' : '★ Special Secret Yantra (4×4 Beej Akshara)'}
+                  {lang === 'hi' ? '★ विशेष पवित्र सिद्ध यंत्र (4×4 बीज अक्षर)' : '★ Special Sacred Yantra (4×4 Beej Akshara)'}
                 </a>
               </li>
               <li>

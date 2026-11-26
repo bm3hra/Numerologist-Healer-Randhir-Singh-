@@ -1227,7 +1227,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
       { path: '', priority: '1.0', changefreq: 'daily' },
       { path: 'pages/yantra-healings', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/special-yantras', priority: '0.85', changefreq: 'monthly' },
-      { path: 'secret-yantra', priority: '0.88', changefreq: 'monthly' },
+      { path: 'sacred-yantra', priority: '0.88', changefreq: 'monthly' },
       { path: 'pages/dob-yantras', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/kundli-milan', priority: '0.85', changefreq: 'monthly' },
       { path: 'pages/and-more', priority: '0.80', changefreq: 'monthly' },

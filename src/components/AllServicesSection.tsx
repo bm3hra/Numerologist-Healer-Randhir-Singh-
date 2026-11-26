@@ -427,7 +427,7 @@ export const AllServicesSection: React.FC<AllServicesSectionProps> = ({
                         onSelectService(service);
                       }
                     }}
-                    className="text-[11px] font-bold text-stone-700 hover:text-white bg-stone-100 hover:bg-amber-800 px-2.5 py-1 rounded-md transition-colors shrink-0 cursor-pointer"
+                    className="text-[11px] font-bold text-amber-50 bg-[#6b3a1e] hover:bg-[#522b14] border border-[#8a4f2c]/60 px-3 py-1.5 rounded-md shadow-xs transition-colors shrink-0 cursor-pointer"
                   >
                     {lang === 'hi' ? 'परामर्श' : 'Consult Now'}
                   </button>

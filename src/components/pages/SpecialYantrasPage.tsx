@@ -279,10 +279,10 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
           {/* Quick Page Jump Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px] font-medium">
             <button
-              onClick={() => onNavigateToPage('secret-yantra')}
+              onClick={() => onNavigateToPage('sacred-yantra')}
               className="px-2.5 py-1 rounded-md bg-amber-900 hover:bg-amber-800 text-amber-100 whitespace-nowrap transition-colors font-bold cursor-pointer"
             >
-              {lang === 'hi' ? '★ विशेष गुप्त यंत्र' : '★ Special Secret Yantra'}
+              {lang === 'hi' ? '★ विशेष पवित्र यंत्र' : '★ Special Sacred Yantra'}
             </button>
             <button
               onClick={() => onNavigateToPage('yantra-healings')}
@@ -362,15 +362,15 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
 
       {/* Yantra Explorer Grid & Deep Dive */}
       <section className="py-7 sm:py-9 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Direct Banner to Dedicated Special Secret Yantra Page */}
+        {/* Direct Banner to Dedicated Special Sacred Yantra Page */}
         <div
-          onClick={() => onNavigateToPage('secret-yantra')}
+          onClick={() => onNavigateToPage('sacred-yantra')}
           className="mb-7 cursor-pointer rounded-2xl bg-gradient-to-r from-[#28150b] via-[#3e2111] to-[#28150b] border-2 border-amber-500/70 p-4 sm:p-5 text-amber-50 shadow-lg hover:border-amber-300 transition-all flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4">
             <img
               src="/assets/aistudio/Yatra_52d10249.jpeg"
-              alt="Special Secret Yantra"
+              alt="Special Sacred Yantra"
               className="w-16 h-16 rounded-xl object-cover border-2 border-amber-400/80 bg-[#f4efe7] shrink-0"
             />
             <div>
@@ -378,7 +378,7 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
                 {lang === 'hi' ? 'समर्पित विशेष पृष्ठ · 4×4 बीज अक्षर महायंत्र' : 'Dedicated Sacred Page · 4×4 Beej Akshara Matrix'}
               </span>
               <h3 className="font-sacred text-lg sm:text-xl font-black text-amber-100">
-                {lang === 'hi' ? 'विशेष गुप्त सिद्ध यंत्र (Special Secret Yantra)' : 'Explore the Special Secret Yantra'}
+                {lang === 'hi' ? 'विशेष पवित्र सिद्ध यंत्र (Special Sacred Yantra)' : 'Explore the Special Sacred Yantra'}
               </h3>
               <p className="text-xs text-amber-100/80 mt-0.5">
                 {lang === 'hi'
@@ -388,7 +388,7 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
             </div>
           </div>
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs shrink-0">
-            <span>{lang === 'hi' ? 'गुप्त यंत्र पृष्ठ खोलें' : 'Open Secret Yantra Page'}</span>
+            <span>{lang === 'hi' ? 'पवित्र यंत्र पृष्ठ खोलें' : 'Open Sacred Yantra Page'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>

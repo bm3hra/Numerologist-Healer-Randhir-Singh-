@@ -179,8 +179,8 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
       icon: Lock,
       titleEn: 'Silent Removal of Hidden Bottlenecks',
       titleHi: 'अदृश्य अवरोधों का शमन एवं रुके कार्यों में गति',
-      descEn: 'Preserved traditionally as a private (Gupt) sadhana yantra for seekers experiencing unexplained delays, inner restlessness, or persistent stagnation despite sincere effort.',
-      descHi: 'परंपरागत रूप से यह गुप्त यंत्र उन साधकों के लिए उपयोगी माना गया है जो निरंतर प्रयास के बावजूद अदृश्य बाधाओं या मानसिक अस्थिरता का अनुभव करते हैं।'
+      descEn: 'Preserved traditionally as a sacred sadhana yantra for seekers experiencing unexplained delays, inner restlessness, or persistent stagnation despite sincere effort.',
+      descHi: 'परंपरागत रूप से यह पवित्र सिद्ध यंत्र उन साधकों के लिए उपयोगी माना गया है जो निरंतर प्रयास के बावजूद अदृश्य बाधाओं या मानसिक अस्थिरता का अनुभव करते हैं।'
     },
     {
       icon: Eye,
@@ -196,8 +196,8 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
       step: '01',
       titleEn: 'Personal Sankalpa & Birth-Chart Review',
       titleHi: 'व्यक्तिगत संकल्प एवं जन्मतिथि विश्लेषण',
-      descEn: 'Before preparing the Secret Yantra, Randhir Singh Ji evaluates your Date of Birth Lo-Shu Grid, current planetary dasha, and specific spiritual or life objective.',
-      descHi: 'गुप्त यंत्र तैयार करने से पूर्व रणधीर सिंह जी आपकी जन्मतिथि (लो-शू ग्रिड), वर्तमान ग्रह-ऊर्जा और व्यक्तिगत संकल्प का सूक्ष्म अध्ययन करते हैं।'
+      descEn: 'Before preparing the Sacred Yantra, Randhir Singh Ji evaluates your Date of Birth Lo-Shu Grid, current planetary dasha, and specific spiritual or life objective.',
+      descHi: 'पवित्र सिद्ध यंत्र तैयार करने से पूर्व रणधीर सिंह जी आपकी जन्मतिथि (लो-शू ग्रिड), वर्तमान ग्रह-ऊर्जा और व्यक्तिगत संकल्प का सूक्ष्म अध्ययन करते हैं।'
     },
     {
       step: '02',
@@ -208,10 +208,10 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
     },
     {
       step: '03',
-      titleEn: 'Private Sanctum Placement (Gupt Sthapana)',
-      titleHi: 'गोपनीय एवं पवित्र स्थान पर स्थापना',
-      descEn: 'True to its name, a Secret Yantra is kept respectfully in a clean, private North-East (Ishan) altar, meditation corner, or personal locker—away from casual display.',
-      descHi: 'नाम के अनुरूप इस गुप्त यंत्र को घर के ईशान कोण (उत्तर-पूर्व), निजी पूजा स्थान या सुरक्षित पवित्र कक्ष में गोपनीयता व श्रद्धा के साथ स्थापित किया जाता है।'
+      titleEn: 'Sacred Sanctum Placement (Pavitra Sthapana)',
+      titleHi: 'पवित्र एवं शांत स्थान पर स्थापना',
+      descEn: 'This Sacred Yantra is kept respectfully in a clean, serene North-East (Ishan) altar, home temple, or meditation corner with devotion and purity.',
+      descHi: 'इस पवित्र यंत्र को घर के ईशान कोण (उत्तर-पूर्व), पूजा मंदिर या शांत साधना कक्ष में पूर्ण शुद्धता व श्रद्धा के साथ स्थापित किया जाता है।'
     },
     {
       step: '04',
@@ -224,10 +224,10 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
 
   const faqs = [
     {
-      qEn: 'Why is this 4×4 Beej Akshara Yantra called a "Special Secret Yantra"?',
-      qHi: 'इस 4×4 बीज अक्षर यंत्र को "विशेष गुप्त सिद्ध यंत्र" क्यों कहा जाता है?',
-      aEn: 'Unlike widely commercialized numerical squares, this 16-cell Devanagari Beej Akshara matrix belongs to an esoteric Guru-parampara sadhana lineage. Its exact activation sequence, Sankalpa, and placement are kept confidential and tailored individually rather than broadcast publicly.',
-      aHi: 'सामान्य प्रचलित अंक यंत्रों के विपरीत यह 16 कोष्ठों का देवनागरी बीज अक्षर यंत्र गुरु-परंपरा की गहन साधना से जुड़ा है। इसकी वास्तविक संकल्प विधि, ऊर्जा संस्कार और स्थापना निर्देश व्यक्तिगत रूप से गोपनीय रखे जाते हैं।'
+      qEn: 'Why is this 4×4 Beej Akshara Yantra called a "Special Sacred Yantra"?',
+      qHi: 'इस 4×4 बीज अक्षर यंत्र को "विशेष पवित्र सिद्ध यंत्र" क्यों कहा जाता है?',
+      aEn: 'Unlike widely commercialized numerical squares, this 16-cell Devanagari Beej Akshara matrix belongs to an authentic Guru-parampara sadhana lineage. Its exact activation sequence, Sankalpa, and placement are personalized individually for each seeker.',
+      aHi: 'सामान्य प्रचलित अंक यंत्रों के विपरीत यह 16 कोष्ठों का देवनागरी बीज अक्षर यंत्र गुरु-परंपरा की गहन साधना से जुड़ा है। इसकी वास्तविक संकल्प विधि, ऊर्जा संस्कार और स्थापना निर्देश व्यक्तिगत रूप से प्रत्येक साधक के लिए निर्धारित किए जाते हैं।'
     },
     {
       qEn: 'Can I print or copy this image directly, or does it require consecration?',
@@ -236,21 +236,21 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
       aHi: 'श्रद्धापूर्वक इस पवित्र यंत्र के दर्शन व ध्यान से मन को शांति मिलती है, परंतु पूर्ण ऊर्जावान स्थापना के लिए शुभ मुहूर्त में भोजपत्र या शुद्ध धातु पर व्यक्तिगत संकल्प एवं प्राण-प्रतिष्ठा के साथ सिद्ध किया गया यंत्र ही श्रेष्ठ माना जाता है।'
     },
     {
-      qEn: 'Who can benefit from seeking guidance on this Special Secret Yantra?',
-      qHi: 'यह विशेष गुप्त यंत्र किन साधकों एवं व्यक्तियों के लिए उपयुक्त है?',
+      qEn: 'Who can benefit from seeking guidance on this Special Sacred Yantra?',
+      qHi: 'यह विशेष पवित्र यंत्र किन साधकों एवं व्यक्तियों के लिए उपयुक्त है?',
       aEn: 'Spiritual seekers, entrepreneurs, professionals, and families experiencing persistent unseen obstacles, energetic heaviness, restlessness in meditation, or seeking a quiet protective spiritual anchor under Randhir Singh Ji’s guidance.',
       aHi: 'वे आध्यात्मिक साधक, व्यवसायी, पेशेवर और परिवार जो निरंतर अदृश्य बाधाओं, नकारात्मक ऊर्जा के दबाव, ध्यान में अस्थिरता या जीवन में शांत आध्यात्मिक संरक्षण की तलाश में हैं, वे रणधीर सिंह जी से मार्गदर्शन प्राप्त कर सकते हैं।'
     },
     {
-      qEn: 'How can I obtain a personally consecrated Special Secret Yantra from Jaipur?',
-      qHi: 'जयपुर से व्यक्तिगत रूप से सिद्ध विशेष गुप्त यंत्र कैसे प्राप्त किया जा सकता है?',
+      qEn: 'How can I obtain a personally consecrated Special Sacred Yantra from Jaipur?',
+      qHi: 'जयपुर से व्यक्तिगत रूप से सिद्ध विशेष पवित्र यंत्र कैसे प्राप्त किया जा सकता है?',
       aEn: 'Simply book a consultation or Yantra consecration request using the button below or contact +91-9509593150 on WhatsApp. After reviewing your Date of Birth and intent, your custom-energized Yantra is prepared and shipped safely across India and worldwide.',
       aHi: 'नीचे दिए गए बुकिंग बटन या व्हाट्सएप (+91-9509593150) के माध्यम से अनुरोध भेजें। आपकी जन्मतिथि और संकल्प के विश्लेषण के बाद सिद्ध यंत्र तैयार कर भारत एवं विदेश में सुरक्षित रूप से भेजा जाता है।'
     }
   ];
 
   const whatsappText = encodeURIComponent(
-    'Namaste Randhir Singh Ji, I visited the Special Secret Yantra (4x4 Beej Akshara) page and would like guidance on personal consecration & consultation.'
+    'Namaste Randhir Singh Ji, I visited the Special Sacred Yantra (4x4 Beej Akshara) page and would like guidance on personal consecration & consultation.'
   );
 
   return (
@@ -268,7 +268,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
             </button>
             <span className="text-stone-300">/</span>
             <span className="font-bold text-amber-950 truncate">
-              {isHi ? 'विशेष गुप्त सिद्ध यंत्र (Special Secret Yantra)' : 'Special Secret Yantra (4×4 Beej Akshara)'}
+              {isHi ? 'विशेष पवित्र सिद्ध यंत्र (Special Sacred Yantra)' : 'Special Sacred Yantra (4×4 Beej Akshara)'}
             </span>
           </div>
 
@@ -306,16 +306,16 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
         <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(circle_at_top,_rgba(245,158,11,0.55),_transparent_62%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 bg-amber-500/15 text-amber-200 px-4 py-1.5 rounded-full border border-amber-400/40 text-[11px] sm:text-xs font-bold tracking-widest uppercase mb-4">
-            <Lock className="w-3.5 h-3.5 text-amber-300" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span>
               {isHi
-                ? '॥ गुप्त सिद्ध 4×4 बीज अक्षर महायंत्र ॥'
-                : 'Sacred Esoteric 4×4 Beej Akshara Sanctum'}
+                ? '॥ पवित्र सिद्ध 4×4 बीज अक्षर महायंत्र ॥'
+                : 'Sacred 4×4 Beej Akshara Sanctum'}
             </span>
           </div>
 
           <h1 className="font-sacred text-3xl sm:text-5xl lg:text-6xl font-black text-amber-100 tracking-tight leading-tight">
-            {isHi ? 'विशेष गुप्त सिद्ध यंत्र' : 'Special Secret Yantra'}
+            {isHi ? 'विशेष पवित्र सिद्ध यंत्र' : 'Special Sacred Yantra'}
           </h1>
 
           <p className="font-sacred text-base sm:text-xl font-semibold text-amber-300 mt-3 max-w-3xl mx-auto">
@@ -326,22 +326,22 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
 
           <p className="text-xs sm:text-sm md:text-base text-amber-100/80 mt-4 max-w-3xl mx-auto leading-relaxed">
             {isHi
-              ? 'अंक ज्योतिष विशेषज्ञ एवं आध्यात्मिक हीलर रणधीर सिंह जी (जयपुर) द्वारा संरक्षित यह विशेष गुप्त यंत्र सूक्ष्म ऊर्जा सुरक्षा, अवचेतन मन की शुद्धि, अदृश्य बाधाओं के निवारण और शांत आध्यात्मिक संतुलन के लिए एक अत्यंत प्रभावशाली वैदिक-तांत्रिक ज्यामितीय माध्यम है।'
-              : 'Preserved by Vedic Numerologist & Spiritual Healer Randhir Singh (Jaipur), this Special Secret Yantra unites 16 consecrated Devanagari seed syllables into a single harmonious 4×4 grid—dedicated to subtle energetic shielding, subconscious clarity, and silent spiritual elevation.'}
+              ? 'अंक ज्योतिष विशेषज्ञ एवं आध्यात्मिक हीलर रणधीर सिंह जी (जयपुर) द्वारा संरक्षित यह विशेष पवित्र यंत्र सूक्ष्म ऊर्जा सुरक्षा, अवचेतन मन की शुद्धि, अदृश्य बाधाओं के निवारण और शांत आध्यात्मिक संतुलन के लिए एक अत्यंत प्रभावशाली वैदिक-तांत्रिक ज्यामितीय माध्यम है।'
+              : 'Preserved by Vedic Numerologist & Spiritual Healer Randhir Singh (Jaipur), this Special Sacred Yantra unites 16 consecrated Devanagari seed syllables into a single harmonious 4×4 grid—dedicated to subtle energetic shielding, subconscious clarity, and silent spiritual elevation.'}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() =>
-                onOpenBooking('Special Secret Yantra (4×4 Beej Akshara Consecration)', '₹5,100')
+                onOpenBooking('Special Sacred Yantra (4×4 Beej Akshara Consecration)', '₹5,100')
               }
               className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-lg shadow-black/30 transition-all active:scale-95 cursor-pointer"
             >
               <FileCheck2 className="w-4 h-4" />
               <span>
                 {isHi
-                  ? 'व्यक्तिगत सिद्ध गुप्त यंत्र हेतु अनुरोध करें'
-                  : 'Request Personally Consecrated Secret Yantra'}
+                  ? 'व्यक्तिगत सिद्ध पवित्र यंत्र हेतु अनुरोध करें'
+                  : 'Request Personally Consecrated Sacred Yantra'}
               </span>
             </button>
 
@@ -369,7 +369,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
                   {isHi ? 'मूल प्रामाणिक यंत्र दर्शन' : 'Authentic Sacred Yantra Plate'}
                 </span>
                 <h2 className="font-sacred text-xl sm:text-2xl font-black text-stone-900">
-                  {isHi ? 'विशेष गुप्त 4×4 बीज अक्षर यंत्र' : 'Original 4×4 Secret Beej Yantra'}
+                  {isHi ? 'विशेष पवित्र 4×4 बीज अक्षर यंत्र' : 'Original 4×4 Sacred Beej Yantra'}
                 </h2>
               </div>
               <button
@@ -392,8 +392,8 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
                   src="/assets/aistudio/Yatra_52d10249.jpeg"
                   alt={
                     isHi
-                      ? 'विशेष गुप्त सिद्ध 4×4 बीज अक्षर यंत्र — रणधीर सिंह जयपुर'
-                      : 'Special Secret 4x4 Beej Akshara Yantra — Numerologist & Healer Randhir Singh Jaipur'
+                      ? 'विशेष पवित्र सिद्ध 4×4 बीज अक्षर यंत्र — रणधीर सिंह जयपुर'
+                      : 'Special Sacred 4x4 Beej Akshara Yantra — Numerologist & Healer Randhir Singh Jaipur'
                   }
                   className="w-full h-auto object-contain block group-hover:scale-[1.02] transition-transform duration-300"
                 />
@@ -558,8 +558,8 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
           </div>
           <h2 className="font-sacred text-2xl sm:text-3xl font-black text-stone-900">
             {isHi
-              ? 'विशेष गुप्त यंत्र के चार प्रमुख आयाम'
-              : 'Four Core Dimensions of the Special Secret Yantra'}
+              ? 'विशेष पवित्र यंत्र के चार प्रमुख आयाम'
+              : 'Four Core Dimensions of the Special Sacred Yantra'}
           </h2>
         </div>
 
@@ -599,8 +599,8 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
               </span>
               <h2 className="font-sacred text-2xl sm:text-3xl font-black text-stone-900 mt-1">
                 {isHi
-                  ? 'रणधीर सिंह जी द्वारा गुप्त यंत्र संस्कार प्रक्रिया'
-                  : 'How Your Secret Yantra Is Prepared & Consecrated'}
+                  ? 'रणधीर सिंह जी द्वारा पवित्र यंत्र संस्कार प्रक्रिया'
+                  : 'How Your Sacred Yantra Is Prepared & Consecrated'}
               </h2>
             </div>
             <span className="text-xs font-semibold text-amber-900 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 self-start md:self-auto">
@@ -646,20 +646,20 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
               </div>
               <h3 className="font-sacred text-lg sm:text-xl font-bold text-amber-100">
                 {isHi
-                  ? 'अपने नाम व जन्मतिथि के संकल्प से सिद्ध विशेष गुप्त यंत्र प्राप्त करें'
-                  : 'Order Your Individually Consecrated Special Secret Yantra'}
+                  ? 'अपने नाम व जन्मतिथि के संकल्प से सिद्ध विशेष पवित्र यंत्र प्राप्त करें'
+                  : 'Order Your Individually Consecrated Special Sacred Yantra'}
               </h3>
               <p className="text-xs text-amber-200/80 max-w-2xl">
                 {isHi
                   ? 'प्रत्येक यंत्र के साथ स्थापना दिशा, शुभ समय और सरल दैनिक साधना मार्गदर्शिका प्रदान की जाती है।'
-                  : 'Each consecrated Yantra includes personalized Vastu placement instructions, auspicious Muhurat timing, and a confidential observance guide.'}
+                  : 'Each consecrated Yantra includes personalized Vastu placement instructions, auspicious Muhurat timing, and a sacred observance guide.'}
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-2.5 shrink-0 w-full lg:w-auto">
               <button
                 onClick={() =>
-                  onOpenBooking('Special Secret Yantra (4×4 Beej Akshara Consecration)', '₹5,100')
+                  onOpenBooking('Special Sacred Yantra (4×4 Beej Akshara Consecration)', '₹5,100')
                 }
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-5 py-3 rounded-xl text-xs sm:text-sm shadow-md transition-all cursor-pointer"
               >
@@ -668,7 +668,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
               </button>
               <button
                 onClick={() =>
-                  onOpenBooking('Personal Consultation for Special Secret Yantra', '₹2,100')
+                  onOpenBooking('Personal Consultation for Special Sacred Yantra', '₹2,100')
                 }
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-amber-100 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm border border-amber-400/40 transition-all cursor-pointer"
               >
@@ -682,7 +682,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
       {/* FAQ Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <h2 className="font-sacred text-xl sm:text-2xl font-black text-stone-900 text-center mb-5">
-          {isHi ? 'विशेष गुप्त यंत्र से जुड़े सामान्य प्रश्न' : 'Frequently Asked Questions · Special Secret Yantra'}
+          {isHi ? 'विशेष पवित्र यंत्र से जुड़े सामान्य प्रश्न' : 'Frequently Asked Questions · Special Sacred Yantra'}
         </h2>
         <div className="space-y-3">
           {faqs.map((faq, idx) => {
@@ -728,7 +728,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
             <div className="flex items-center justify-between gap-3 mb-3">
               <div>
                 <h3 className="font-sacred font-bold text-amber-100 text-base sm:text-lg">
-                  {isHi ? 'विशेष गुप्त सिद्ध 4×4 बीज अक्षर यंत्र' : 'Special Secret 4×4 Beej Akshara Yantra'}
+                  {isHi ? 'विशेष पवित्र सिद्ध 4×4 बीज अक्षर यंत्र' : 'Special Sacred 4×4 Beej Akshara Yantra'}
                 </h3>
                 <p className="text-[11px] text-amber-300/80">
                   Numerologist &amp; Healer · Randhir Singh | Jaipur
@@ -746,7 +746,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
             <div className="rounded-2xl overflow-hidden border border-amber-300/60 bg-[#f4efe7]">
               <img
                 src="/assets/aistudio/Yatra_52d10249.jpeg"
-                alt="Special Secret 4x4 Beej Akshara Yantra Full View"
+                alt="Special Sacred 4x4 Beej Akshara Yantra Full View"
                 className="w-full max-h-[75vh] object-contain mx-auto block"
               />
             </div>

@@ -126,11 +126,18 @@ const ROUTE_SEO: Record<string, { titleEn: string; titleHi: string; descEn: stri
     descHi: 'दुर्लभ व सिद्ध वैदिक यंत्र जो आपके जन्म अंकों के साथ तालमेल बिठाकर सफलता का मार्ग प्रशस्त करते हैं।',
     ogImage: '/Certificate Celebration Ceremony.png'
   },
+  'sacred-yantra': {
+    titleEn: 'Special Sacred Yantra (4×4 Beej Akshara Matrix) | Randhir Singh Jaipur',
+    titleHi: 'विशेष पवित्र सिद्ध यंत्र (4×4 देवनागरी बीज अक्षर महायंत्र) | रणधीर सिंह जयपुर',
+    descEn: 'Discover the authentic 16-chamber Special Sacred Yantra (4×4 Beej Akshara matrix) consecrated by Numerologist & Healer Randhir Singh in Jaipur for aura protection and spiritual clarity.',
+    descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह (जयपुर) द्वारा संरक्षित 16 कोष्ठों का दुर्लभ विशेष पवित्र सिद्ध बीज अक्षर यंत्र, आभामंडल रक्षा एवं साधना मार्गदर्शन।',
+    ogImage: '/assets/aistudio/Yatra_52d10249.jpeg'
+  },
   'secret-yantra': {
-    titleEn: 'Special Secret Yantra (4×4 Sacred Beej Akshara Matrix) | Randhir Singh Jaipur',
-    titleHi: 'विशेष गुप्त सिद्ध यंत्र (4×4 देवनागरी बीज अक्षर महायंत्र) | रणधीर सिंह जयपुर',
-    descEn: 'Discover the authentic 16-chamber Special Secret Yantra (4×4 Beej Akshara matrix) consecrated by Numerologist & Healer Randhir Singh in Jaipur for aura protection and spiritual clarity.',
-    descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह (जयपुर) द्वारा संरक्षित 16 कोष्ठों का दुर्लभ विशेष गुप्त सिद्ध बीज अक्षर यंत्र, आभामंडल रक्षा एवं साधना मार्गदर्शन।',
+    titleEn: 'Special Sacred Yantra (4×4 Beej Akshara Matrix) | Randhir Singh Jaipur',
+    titleHi: 'विशेष पवित्र सिद्ध यंत्र (4×4 देवनागरी बीज अक्षर महायंत्र) | रणधीर सिंह जयपुर',
+    descEn: 'Discover the authentic 16-chamber Special Sacred Yantra (4×4 Beej Akshara matrix) consecrated by Numerologist & Healer Randhir Singh in Jaipur for aura protection and spiritual clarity.',
+    descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह (जयपुर) द्वारा संरक्षित 16 कोष्ठों का दुर्लभ विशेष पवित्र सिद्ध बीज अक्षर यंत्र, आभामंडल रक्षा एवं साधना मार्गदर्शन।',
     ogImage: '/assets/aistudio/Yatra_52d10249.jpeg'
   },
   'dob-yantras': {

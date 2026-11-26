@@ -61,6 +61,7 @@ import { trackSitePageView, sendAnalyticsHeartbeat } from './lib/siteAnalytics';
 const DEDICATED_PAGES = [
   'yantra-healings',
   'special-yantras',
+  'sacred-yantra',
   'secret-yantra',
   'and-more',
   'dob-yantras',
@@ -444,8 +445,8 @@ function MainAppContent() {
           />
         )}
 
-        {/* ROUTE 2B: Special Secret Yantra (4x4 Sacred Beej Akshara Yantra) */}
-        {currentTab === 'secret-yantra' && (
+        {/* ROUTE 2B: Special Sacred Yantra (4x4 Sacred Beej Akshara Yantra) */}
+        {(currentTab === 'sacred-yantra' || currentTab === 'secret-yantra') && (
           <SecretYantraPage
             lang={lang as Language}
             onNavigateHome={() => handleNavigate('home')}
@@ -600,9 +601,9 @@ function MainAppContent() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  {/* Card 1: Special Secret Yantra (NEW Featured 4x4 Beej Akshara Sanctum) */}
+                  {/* Card 1: Special Sacred Yantra (Featured 4x4 Beej Akshara Sanctum) */}
                   <div
-                    onClick={() => handleNavigate('secret-yantra')}
+                    onClick={() => handleNavigate('sacred-yantra')}
                     className="cursor-pointer bg-gradient-to-br from-[#2a170c] via-[#3c2111] to-[#24130a] text-amber-50 rounded-2xl p-4 border-2 border-amber-500/80 hover:border-amber-300 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between"
                   >
                     <div>
@@ -610,16 +611,16 @@ function MainAppContent() {
                         <div className="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/70 bg-[#f4efe7] shrink-0 group-hover:scale-105 transition-transform">
                           <img
                             src="/assets/aistudio/Yatra_52d10249.jpeg"
-                            alt="Special Secret Yantra"
+                            alt="Special Sacred Yantra"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-stone-950 bg-amber-400 px-2 py-0.5 rounded">
-                          {lang === 'hi' ? 'गुप्त सिद्ध यंत्र' : 'Secret 4×4 Beej'}
+                          {lang === 'hi' ? 'पवित्र सिद्ध यंत्र' : 'Sacred 4×4 Beej'}
                         </span>
                       </div>
                       <h3 className="font-sacred font-bold text-amber-100 text-sm mt-1 group-hover:text-amber-300 leading-snug">
-                        {lang === 'hi' ? 'विशेष गुप्त सिद्ध यंत्र' : 'Special Secret Yantra'}
+                        {lang === 'hi' ? 'विशेष पवित्र सिद्ध यंत्र' : 'Special Sacred Yantra'}
                       </h3>
                       <p className="text-[11px] text-amber-100/80 mt-1 line-clamp-2">
                         {lang === 'hi'
@@ -628,7 +629,7 @@ function MainAppContent() {
                       </p>
                     </div>
                     <div className="mt-3 text-[11px] font-bold text-amber-300 flex items-center gap-1">
-                      <span>{lang === 'hi' ? 'विशेष पृष्ठ देखें →' : 'Open Secret Yantra →'}</span>
+                      <span>{lang === 'hi' ? 'विशेष पृष्ठ देखें →' : 'Open Sacred Yantra →'}</span>
                     </div>
                   </div>
 
