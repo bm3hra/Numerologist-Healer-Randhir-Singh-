@@ -609,7 +609,7 @@ function MainAppContent() {
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <div className="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/70 bg-[#f4efe7] shrink-0 group-hover:scale-105 transition-transform">
                           <img
-                            src="/assets/aistudio/yantra_1d4bea35.jpg"
+                            src="/assets/aistudio/Yatra_52d10249.jpeg"
                             alt="Special Secret Yantra"
                             className="w-full h-full object-cover"
                           />

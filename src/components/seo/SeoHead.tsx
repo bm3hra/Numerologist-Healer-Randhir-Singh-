@@ -131,7 +131,7 @@ const ROUTE_SEO: Record<string, { titleEn: string; titleHi: string; descEn: stri
     titleHi: 'विशेष गुप्त सिद्ध यंत्र (4×4 देवनागरी बीज अक्षर महायंत्र) | रणधीर सिंह जयपुर',
     descEn: 'Discover the authentic 16-chamber Special Secret Yantra (4×4 Beej Akshara matrix) consecrated by Numerologist & Healer Randhir Singh in Jaipur for aura protection and spiritual clarity.',
     descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह (जयपुर) द्वारा संरक्षित 16 कोष्ठों का दुर्लभ विशेष गुप्त सिद्ध बीज अक्षर यंत्र, आभामंडल रक्षा एवं साधना मार्गदर्शन।',
-    ogImage: '/assets/aistudio/yantra_1d4bea35.jpg'
+    ogImage: '/assets/aistudio/Yatra_52d10249.jpeg'
   },
   'dob-yantras': {
     titleEn: 'Date of Birth Yantras · Personalized Numerological Matrices | Randhir Singh',

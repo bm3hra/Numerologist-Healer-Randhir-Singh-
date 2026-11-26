@@ -37,68 +37,95 @@ interface BeejMeta {
   descHi: string;
 }
 
-// Exact 4x4 Beej Akshara Yantra Matrix matching the sacred plate (/assets/aistudio/yantra_1d4bea35.jpg)
+// Exact 4x4 Beej Akshara Yantra Matrix matching the sacred plate (/assets/aistudio/Yatra_52d10249.jpeg)
 const SECRET_YANTRA_MATRIX: string[][] = [
-  ['लं', 'पं', 'दं', 'लं'],
-  ['लं', 'यं', 'यं', 'दं'],
-  ['सं', 'पं', 'दं', 'बं'],
-  ['मं', 'लं', 'मं', 'नं']
+  ['लं', 'वं', 'पं', 'द्रं'],
+  ['दं', 'लं', 'यं', 'मं'],
+  ['शं', 'बं', 'गं', 'नं'],
+  ['मं', 'लं', 'नं', 'मं']
 ];
 
 const BEEJ_DIRECTORY: Record<string, BeejMeta> = {
   'लं': {
     syllable: 'लं',
     translit: 'Lam',
-    occurrences: 4,
+    occurrences: 3,
     titleEn: 'Prithvi Tattva & Grounding Anchor',
     titleHi: 'पृथ्वी तत्व एवं स्थिरता का आधार',
-    descEn: 'Appears 4 times across key anchor chambers of the 4×4 matrix. Associated with Muladhara stability, foundational security, protection of hearth & wealth, and unwavering steadiness.',
-    descHi: 'इस 4×4 महायंत्र के 4 प्रमुख आधार कोष्ठों में विराजमान। यह मूलाधार स्थिरता, भूमि-भवन संरक्षण, सुरक्षा और अटूट मानसिक दृढ़ता का प्रतीक है।'
-  },
-  'दं': {
-    syllable: 'दं',
-    translit: 'Dam',
-    occurrences: 3,
-    titleEn: 'Grace, Restraint & Obstacle Dissolution',
-    titleHi: 'दैवीय कृपा एवं बाधा निवारण',
-    descEn: 'Appears 3 times along the right-inner axis. Invokes calm self-mastery, compassionate protection, and quiet dissolution of unseen resistance.',
-    descHi: 'यंत्र के 3 कोष्ठों में स्थापित। यह संयम, दैवीय अनुग्रह और अदृश्य विघ्नों के शांत शमन की ऊर्जा को जागृत करता है।'
-  },
-  'पं': {
-    syllable: 'पं',
-    translit: 'Pam',
-    occurrences: 2,
-    titleEn: 'Purity & Sanctified Expansion',
-    titleHi: 'पावनता एवं आध्यात्मिक उत्थान',
-    descEn: 'Appears in vertical resonance along the second column, supporting energetic purification, clarity of intention, and noble progress.',
-    descHi: 'द्वितीय स्तंभ में समरसता से स्थित, जो आभामंडल की शुद्धि, पवित्र संकल्प और शुभ उन्नति का संचार करता है।'
-  },
-  'यं': {
-    syllable: 'यं',
-    translit: 'Yam',
-    occurrences: 2,
-    titleEn: 'Vayu Tattva & Heart-Center Flow',
-    titleHi: 'वायु तत्व एवं अनाहत प्राण प्रवाह',
-    descEn: 'Seated together at the inner heart of the 4×4 grid (Row 2, Cells 2 & 3). Harmonizes pranic circulation, emotional balance, and subtle intuition.',
-    descHi: 'यंत्र के हृदय-केंद्र (दूसरी पंक्ति के मध्य 2 कोष्ठों) में स्थित। यह प्राण-प्रवाह, भावनात्मक संतुलन और सूक्ष्म अंतर्दृष्टि को जागृत करता है।'
+    descEn: 'Appears 3 times across key grounding chambers of the 4×4 matrix. Associated with Muladhara stability, home & wealth security, and unwavering steadiness.',
+    descHi: 'इस 4×4 महायंत्र के 3 प्रमुख आधार कोष्ठों में विराजमान। यह मूलाधार स्थिरता, भूमि-भवन संरक्षण, सुरक्षा और अटूट मानसिक दृढ़ता का प्रतीक है।'
   },
   'मं': {
     syllable: 'मं',
     translit: 'Mam',
-    occurrences: 2,
+    occurrences: 3,
     titleEn: 'Manas Stillness & Mantra Absorption',
     titleHi: 'मन की एकाग्रता एवं मंत्र सिद्धि',
-    descEn: 'Anchors the bottom foundation row (Cells 1 & 3), quieting mental turbulence and deepening meditative absorption during sadhana.',
-    descHi: 'आधार पंक्ति में विराजमान, जो मन की चंचलता को शांत कर ध्यान और मंत्र-साधना में गहन स्थिरता प्रदान करता है।'
+    descEn: 'Appears 3 times anchoring the outer boundary chambers, quieting mental turbulence and deepening meditative absorption during sadhana.',
+    descHi: 'यंत्र के 3 प्रमुख कोष्ठों में विराजमान, जो मन की चंचलता को शांत कर ध्यान और मंत्र-साधना में गहन स्थिरता प्रदान करता है।'
   },
-  'सं': {
-    syllable: 'सं',
-    translit: 'Sam',
+  'नं': {
+    syllable: 'नं',
+    translit: 'Nam',
+    occurrences: 2,
+    titleEn: 'Naman · Surrender & Karmic Release',
+    titleHi: 'नमन · समर्पण एवं कर्म-बंध मुक्ति',
+    descEn: 'Appears twice along the lower-right sanctuary quadrant, symbolizing humble surrender to Guru-Tattva and dissolution of karmic knots.',
+    descHi: 'निचले दाएँ खंड में दो स्थान पर विराजमान, जो गुरु-तत्व के प्रति समर्पण और सूक्ष्म कर्म-ग्रंथियों से मुक्ति का संकेत देता है।'
+  },
+  'वं': {
+    syllable: 'वं',
+    translit: 'Vam',
     occurrences: 1,
-    titleEn: 'Samriddhi & Harmonious Alignment',
-    titleHi: 'समृद्धि एवं समरस संतुलन',
-    descEn: 'Placed on the left flank of Row 3 to harmonize auspicious flow, collective goodwill, and prosperous alignment.',
-    descHi: 'तीसरी पंक्ति के वाम कोष्ठ में स्थित, जो शुभ प्रवाह, सद्भाव और समृद्धि के संतुलन को पुष्ट करता है।'
+    titleEn: 'Jala Tattva & Abundant Flow',
+    titleHi: 'जल तत्व एवं समृद्धि प्रवाह',
+    descEn: 'Seated in the upper row (Row 1, Cell 2). Represents Svadhisthana fluidity, emotional harmony, and smooth uninterrupted flow of prosperity.',
+    descHi: 'प्रथम पंक्ति में स्थित। यह स्वाधिष्ठान जल तत्व, भावनात्मक समरसता और धन-समृद्धि के निर्बाध प्रवाह का प्रतीक है।'
+  },
+  'पं': {
+    syllable: 'पं',
+    translit: 'Pam',
+    occurrences: 1,
+    titleEn: 'Purity & Sanctified Elevation',
+    titleHi: 'पावनता एवं आध्यात्मिक उत्थान',
+    descEn: 'Positioned in the upper row to support energetic purification, clarity of intention, and auspicious elevation.',
+    descHi: 'प्रथम पंक्ति में स्थापित, जो आभामंडल की शुद्धि, पवित्र संकल्प और शुभ उन्नति का संचार करता है।'
+  },
+  'द्रं': {
+    syllable: 'द्रं',
+    translit: 'Dram',
+    occurrences: 1,
+    titleEn: 'Dynamic Momentum & Breakthrough',
+    titleHi: 'तीव्र गति एवं अवरोध भेदन',
+    descEn: 'Crowning the upper-right corner chamber, channeling swift decisive momentum to break through persistent delays and stagnation.',
+    descHi: 'शीर्ष दाएँ कोष्ठ में स्थित, जो दीर्घकालीन अवरोधों को भेदकर रुके हुए कार्यों में शुभ गति प्रदान करता है।'
+  },
+  'दं': {
+    syllable: 'दं',
+    translit: 'Dam',
+    occurrences: 1,
+    titleEn: 'Grace, Restraint & Obstacle Dissolution',
+    titleHi: 'दैवीय कृपा एवं बाधा निवारण',
+    descEn: 'Seated on the left flank of Row 2. Invokes calm self-mastery, compassionate protection, and quiet dissolution of unseen resistance.',
+    descHi: 'द्वितीय पंक्ति के वाम कोष्ठ में स्थापित। यह संयम, दैवीय अनुग्रह और अदृश्य विघ्नों के शांत शमन की ऊर्जा को जागृत करता है।'
+  },
+  'यं': {
+    syllable: 'यं',
+    translit: 'Yam',
+    occurrences: 1,
+    titleEn: 'Vayu Tattva & Heart-Center Flow',
+    titleHi: 'वायु तत्व एवं अनाहत प्राण प्रवाह',
+    descEn: 'Seated at the inner heart of the 4×4 grid (Row 2, Cell 3). Harmonizes pranic circulation, emotional balance, and subtle intuition.',
+    descHi: 'यंत्र के हृदय-केंद्र में स्थित। यह प्राण-प्रवाह, भावनात्मक संतुलन और सूक्ष्म अंतर्दृष्टि को जागृत करता है।'
+  },
+  'शं': {
+    syllable: 'शं',
+    translit: 'Sham',
+    occurrences: 1,
+    titleEn: 'Shanti · Auspicious Peace & Benediction',
+    titleHi: 'शांति · मंगलकारी कल्याण एवं सौहार्द',
+    descEn: 'Placed on the left flank of Row 3 to radiate tranquil harmony, household peace, and auspicious planetary pacification.',
+    descHi: 'तृतीय पंक्ति के वाम कोष्ठ में स्थित, जो गृह-शांति, मंगलकारी सद्भाव और ग्रह-शमन की ऊर्जा प्रसारित करता है।'
   },
   'बं': {
     syllable: 'बं',
@@ -106,17 +133,17 @@ const BEEJ_DIRECTORY: Record<string, BeejMeta> = {
     occurrences: 1,
     titleEn: 'Protective Containment & Shielding',
     titleHi: 'ऊर्जा कवच एवं संरक्षण',
-    descEn: 'Positioned on the right boundary of Row 3, forming an energetic seal that preserves positive vibrations within the seeker’s space.',
-    descHi: 'तीसरी पंक्ति के दाएँ कोष्ठ में स्थित, जो सकारात्मक ऊर्जा को सुरक्षित रखने वाले रक्षा कवच की भाँति कार्य करता है।'
+    descEn: 'Positioned in the inner shield of Row 3, forming an energetic seal that safeguards positive vibrations within the seeker’s space.',
+    descHi: 'तृतीय पंक्ति के मध्य कोष्ठ में स्थित, जो सकारात्मक ऊर्जा को सुरक्षित रखने वाले रक्षा कवच की भाँति कार्य करता है।'
   },
-  'नं': {
-    syllable: 'नं',
-    translit: 'Nam',
+  'गं': {
+    syllable: 'गं',
+    translit: 'Gam',
     occurrences: 1,
-    titleEn: 'Naman · Surrender & Karmic Release',
-    titleHi: 'नमन · समर्पण एवं कर्म-बंध मुक्ति',
-    descEn: 'Completes the 16th chamber in the lower-right corner, symbolizing humble surrender to Guru-Tattva and release of deep-seated mental knots.',
-    descHi: 'सोलहवें (अंतिम) कोष्ठ में विराजमान, जो गुरु-तत्व के प्रति समर्पण और सूक्ष्म कर्म-ग्रंथियों से मुक्ति का संकेत देता है।'
+    titleEn: 'Ganapati Beej · Remover of Obstacles',
+    titleHi: 'गणपति बीज · विघ्नहर्ता एवं शुभ आरंभ',
+    descEn: 'Seated at the inner center-right of Row 3, invoking Lord Ganesha’s auspicious grace for wisdom, obstacle removal, and successful undertakings.',
+    descHi: 'तृतीय पंक्ति के केंद्र में विराजमान श्री गणेश का पावन बीज अक्षर, जो समस्त विघ्नों का नाश कर कार्य-सिद्धि व विवेक प्रदान करता है।'
   }
 };
 
@@ -362,7 +389,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
             >
               <div className="rounded-xl overflow-hidden bg-[#f4efe7] border border-amber-200/70">
                 <img
-                  src="/assets/aistudio/yantra_1d4bea35.jpg"
+                  src="/assets/aistudio/Yatra_52d10249.jpeg"
                   alt={
                     isHi
                       ? 'विशेष गुप्त सिद्ध 4×4 बीज अक्षर यंत्र — रणधीर सिंह जयपुर'
@@ -718,7 +745,7 @@ export const SecretYantraPage: React.FC<SecretYantraPageProps> = ({
             </div>
             <div className="rounded-2xl overflow-hidden border border-amber-300/60 bg-[#f4efe7]">
               <img
-                src="/assets/aistudio/yantra_1d4bea35.jpg"
+                src="/assets/aistudio/Yatra_52d10249.jpeg"
                 alt="Special Secret 4x4 Beej Akshara Yantra Full View"
                 className="w-full max-h-[75vh] object-contain mx-auto block"
               />

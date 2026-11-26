@@ -369,7 +369,7 @@ export const SpecialYantrasPage: React.FC<SpecialYantrasPageProps> = ({
         >
           <div className="flex items-center gap-4">
             <img
-              src="/assets/aistudio/yantra_1d4bea35.jpg"
+              src="/assets/aistudio/Yatra_52d10249.jpeg"
               alt="Special Secret Yantra"
               className="w-16 h-16 rounded-xl object-cover border-2 border-amber-400/80 bg-[#f4efe7] shrink-0"
             />
