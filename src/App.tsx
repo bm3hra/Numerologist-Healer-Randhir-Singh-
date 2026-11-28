@@ -19,6 +19,7 @@ import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
 import { ClientReviewsSection } from './components/ClientReviewsSection';
+import { ClientVideoReviewsSection } from './components/ClientVideoReviewsSection';
 
 // Dedicated Detailed Pages
 import { YantraHealingsPage } from './components/pages/YantraHealingsPage';
@@ -232,6 +233,9 @@ function MainAppContent() {
     'client-reviews-stories': 'reviews',
     'client-reviews': 'reviews',
     testimonials: 'reviews',
+    'video-reviews': 'video-reviews',
+    'client-video-reviews': 'video-reviews',
+    'video-stories': 'video-reviews',
     tariff: 'all-services',
     'tariff-about': 'all-services',
     fees: 'all-services',
@@ -530,6 +534,10 @@ function MainAppContent() {
                 <span>← {lang === 'hi' ? 'मुख्य पृष्ठ पर वापस जाएं' : 'Back to Main Page'}</span>
               </button>
             </div>
+            <ClientVideoReviewsSection
+              lang={lang as Language}
+              onOpenBooking={(svc) => handleOpenBooking(svc)}
+            />
             <ClientReviewsSection
               lang={lang as Language}
               onOpenBooking={(svc) => handleOpenBooking(svc)}
@@ -845,7 +853,13 @@ function MainAppContent() {
               onOpenBooking={() => handleOpenBooking()}
             />
 
-            {/* 15. Client Reviews & Stories (At the last after Frequently Asked Questions with Instant On-Page Submit) */}
+            {/* 15. Client Video Reviews & Stories */}
+            <ClientVideoReviewsSection
+              lang={lang as Language}
+              onOpenBooking={(svc) => handleOpenBooking(svc)}
+            />
+
+            {/* 16. Client Reviews & Stories (At the last after Frequently Asked Questions with Instant On-Page Submit) */}
             <ClientReviewsSection
               lang={lang as Language}
               onOpenBooking={(svc) => handleOpenBooking(svc)}

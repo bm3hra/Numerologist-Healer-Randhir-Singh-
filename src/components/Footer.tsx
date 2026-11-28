@@ -22,7 +22,8 @@ import {
   X,
   CheckCircle2,
   ChevronRight,
-  RefreshCw
+  RefreshCw,
+  Video
 } from 'lucide-react';
 import { Language } from '../types';
 import { getTranslation, ALL_LANGUAGES } from '../i18n/languages';
@@ -292,6 +293,16 @@ export const Footer: React.FC<FooterProps> = ({ lang, setLang, onNavigate, onOpe
                 </a>
               </li>
               <li className="pt-1 border-t border-stone-800/80">
+                <a
+                  href="#video-reviews"
+                  onClick={(e) => { e.preventDefault(); onNavigate('video-reviews'); }}
+                  className="hover:text-amber-200 text-amber-300 font-bold transition-colors flex items-center gap-1"
+                >
+                  <Video className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{lang === 'hi' ? 'ग्राहकों के वीडियो अनुभव एवं कहानियाँ' : 'Client Video Reviews & Stories'}</span>
+                </a>
+              </li>
+              <li>
                 <a
                   href="#reviews"
                   onClick={(e) => { e.preventDefault(); onNavigate('reviews'); }}

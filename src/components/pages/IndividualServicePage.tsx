@@ -738,7 +738,7 @@ export const IndividualServicePage: React.FC<IndividualServicePageProps> = ({
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/assets/aistudio/Randhir_Singh_8dc81223.png"
+                  src="/Randhir Singh.png"
                   alt="Numerologist & Healer · Randhir Singh"
                   referrerPolicy="no-referrer"
                   className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 bg-stone-900 shrink-0"

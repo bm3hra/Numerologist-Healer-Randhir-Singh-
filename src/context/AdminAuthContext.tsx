@@ -6,7 +6,7 @@ import {
   getAdminToken
 } from '../lib/cmsService';
 import { auth, googleAuthProvider } from '../lib/firebase';
-import { signInWithPopup, signOut } from 'firebase/auth';
+import { signInWithPopup, signOut } from '@firebase/auth';
 
 export const PRIMARY_ADMIN_EMAIL = 'bm3hra@gmail.com';
 

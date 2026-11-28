@@ -98,6 +98,13 @@ const ROUTE_SEO: Record<string, { titleEn: string; titleHi: string; descEn: stri
     descHi: 'औरा शुद्धि (₹5,100), विशिष्ट रोग से संबंधित चक्र शुद्धि (₹21,000), 7-दिवसीय चक्र संतुलन, तिब्बती ध्वनि ध्यान, काल्डियन नाम संशोधन व पीएलआर चिकित्सा।',
     ogImage: '/Certificate Celebration Ceremony.png'
   },
+  'video-reviews': {
+    titleEn: 'Client Video Reviews & Stories | Numerologist & Healer Randhir Singh',
+    titleHi: 'ग्राहकों के वीडियो अनुभव एवं कहानियाँ | रणधीर सिंह जयपुर',
+    descEn: 'Watch genuine client video testimonials and healing recovery stories shared directly by clients of Numerologist & Healer Randhir Singh in Jaipur.',
+    descHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर रणधीर सिंह जी के परामर्श व ऊर्जा हीलिंग से लाभान्वित जातकों के वास्तविक वीडियो अनुभव देखें।',
+    ogImage: '/Randhir Singh.png'
+  },
   reviews: {
     titleEn: 'Client Reviews & Transformational Stories | Numerologist & Healer Randhir Singh',
     titleHi: 'ग्राहकों के अनुभव एवं जीवन परिवर्तन की कहानियाँ (Client Reviews) | रणधीर सिंह',

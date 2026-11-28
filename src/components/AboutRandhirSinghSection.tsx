@@ -98,7 +98,7 @@ export const AboutRandhirSinghSection: React.FC<AboutRandhirSinghSectionProps> =
             <div className="lg:col-span-4 flex flex-col items-center">
               <div className="relative w-64 sm:w-72 aspect-4/5 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-lg group bg-stone-900">
                 <img
-                  src="/assets/aistudio/Randhir_Singh_8dc81223.png"
+                  src="/Randhir Singh.png"
                   alt="Numerologist & Healer · Randhir Singh Formal Portrait"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

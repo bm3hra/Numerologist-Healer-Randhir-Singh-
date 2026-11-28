@@ -91,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'remedies', labelEn: 'Yantras, Codes & Switchwords', labelHi: 'यंत्र, हीलिंग कोड और स्विचवर्ड्स' },
     { id: 'media', labelEn: 'Photos and Certificate Showcase', labelHi: 'फोटो एवं सर्टिफिकेट्स शोकेस' },
     { id: 'faq', labelEn: 'Frequently Asked Questions', labelHi: 'अक्सर पूछे जाने वाले सवाल (FAQ)' },
+    { id: 'video-reviews', labelEn: '★ Client Video Reviews & Stories', labelHi: '★ ग्राहकों के वीडियो अनुभव एवं कहानियाँ' },
     { id: 'client-reviews-stories', labelEn: '★ Client Reviews & Stories (Instant Submit)', labelHi: '★ ग्राहकों के अनुभव एवं कहानियाँ' },
   ];
 
@@ -115,6 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'remedies', labelEn: 'Yantras, Codes & Switchwords', labelHi: 'यंत्र, हीलिंग कोड और स्विचवर्ड्स' },
     { id: 'media', labelEn: 'Photos & Certificates Showcase', labelHi: 'फोटो एवं सर्टिफिकेट्स शोकेस' },
     { id: 'faq', labelEn: 'FAQs', labelHi: 'अक्सर पूछे जाने वाले सवाल' },
+    { id: 'video-reviews', labelEn: 'Client Video Reviews & Stories', labelHi: 'ग्राहकों के वीडियो अनुभव' },
     { id: 'client-reviews-stories', labelEn: 'Client Reviews & Stories (Submit)', labelHi: 'ग्राहकों के अनुभव एवं समीक्षाएँ' },
   ];
 

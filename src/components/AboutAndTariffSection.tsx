@@ -519,7 +519,7 @@ export const AboutAndTariffSection: React.FC<AboutAndTariffSectionProps> = ({
             <div className="flex flex-col md:flex-row items-center gap-8">
               <div className="relative w-36 h-44 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-md shrink-0 bg-stone-900 group">
                 <img
-                  src="/assets/aistudio/Randhir_Singh_8dc81223.png"
+                  src="/Randhir Singh.png"
                   alt="Numerologist & Healer · Randhir Singh"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -49,7 +49,7 @@ export const VIDEO_SHOWCASE: VideoItem[] = [
     titleHi: 'सर्टिफिकेट वितरण एवं उत्कृष्टता सम्मान समारोह',
     category: 'convocation',
     categoryLabel: 'Certificate of Excellence',
-    thumbnailUrl: '/assets/aistudio/Certificate_of_Excellence_Celebration_7f16b464.png',
+    thumbnailUrl: '/Certificate Celebration Ceremony.png',
     descriptionEn: 'Celebration and stage conferral of the prestigious Certificate of Excellence honoring Randhir Singh on stage before mentors and fellow practitioners in recognition of outstanding occult science leadership.',
     descriptionHi: 'वरिष्ठ गुरुजनों एवं विद्वानों के समक्ष मंच पर "Certificate of Excellence" (उत्कृष्टता सम्मान) प्राप्त करते हुए रणधीर सिंह जी की यादगार मूल फोटो।',
     keyTakeaways: [
@@ -64,7 +64,7 @@ export const VIDEO_SHOWCASE: VideoItem[] = [
     titleHi: 'विक्टोरिनॉक्स 18K गोल्ड एवं पर्ल व्हाइट प्रेसिजन थेरेपी वॉच (ॐ मंडला)',
     category: 'watch',
     categoryLabel: 'Therapy Watch Showcase',
-    thumbnailUrl: '/assets/aistudio/Luxury_Gold_Numerology_Watch_0e113989.png',
+    thumbnailUrl: '/Luxury Gold Numerology Watch.png',
     descriptionEn: 'Bespoke Victorinox precision diagnostic therapy watch personally energized by Numerologist & Healer · Randhir Singh. Crafted with solid yellow gold finish, white ceramic rotating bezel, central Golden Om (ॐ) mandala, and sacred lotus crest.',
     descriptionHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह जी द्वारा प्राण-प्रतिष्ठित विक्टोरिनॉक्स 18K गोल्ड थेरेपी वॉच। मध्य में स्वर्णिम ॐ मंडला, सफेद सिरामिक बेज़ल एवं कमल चिन्ह युक्त कलाई घड़ी।',
     keyTakeaways: [
@@ -109,7 +109,7 @@ export const VIDEO_SHOWCASE: VideoItem[] = [
     titleHi: 'आधिकारिक विजिटिंग कार्ड — सभी 16 प्रमुख सेवाओं का विवरण',
     category: 'salt',
     categoryLabel: 'Visiting Card & Services',
-    thumbnailUrl: '/assets/aistudio/Card-Back_682c94ca.jpg',
+    thumbnailUrl: '/Card-Back.jpg',
     descriptionEn: 'Authentic visiting card specifying all 16 divine services offered by Numerologist & Healer · Randhir Singh at the Jaipur Sanctuary: DOB Analysis, Therapy Watches, Salt Aura Cleansing, Yantras, Name Correction, and Sunday Free Consultations.',
     descriptionHi: 'अंक ज्योतिष विशेषज्ञ एवं हीलर · रणधीर सिंह जी का मूल विजिटिंग कार्ड, जिसमें सभी 16 प्रमुख सेवाओं (जन्मतिथि, कलाई घड़ी विश्लेषण, सॉल्ट थेरेपी, सिद्ध यंत्र एवं रविवार निःशुल्क परामर्श) की संपूर्ण जानकारी है।',
     keyTakeaways: [
